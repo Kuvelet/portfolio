@@ -21,6 +21,15 @@
     "url": "https://github.com/Kuvelet/SisterTwin-Vehicles"
   },
   {
+    "title": "Catalog Inquiry Automation",
+    "category": "Business systems and workflow automation",
+    "description": "Rebuilds an Access-based parts inquiry workflow as a shared Windows application, matching multi-sheet Excel requests to catalog data and reporting matching parts, availability, and review reasons.",
+    "tags": ["C# / .NET", "SQL Server", "Excel"],
+    "image": "images/az-nya-workflow.png?v=20261207",
+    "imageAlt": "Workflow illustration for AZ NYA: an Excel inquiry workbook connects to catalog matching, branded parts and availability, and a comprehensive Excel report. This is an illustration, not an application screenshot.",
+    "url": "https://github.com/Kuvelet/Catalog-Inquiry-Automation"
+  },
+  {
     "title": "ACES Differential Automation",
     "category": "Web automation and data engineering",
     "description": "Combines web automation and data engineering to submit ACES catalog comparisons through PIM, collect completed reports, and deliver analysis-ready data in SQL Server.",
