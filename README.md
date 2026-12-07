@@ -2,7 +2,7 @@
 
 Live website: https://kuvelet.github.io/portfolio/
 
-A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. SMP Intelligence leads the gallery, followed by Vehicle Application Coverage Tool, Catalog Inquiry Automation (AZ NYA), ACES Differential Automation, and the nine existing projects. No framework, dependency installation, or build command is required.
+A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. SMP Intelligence leads the gallery, followed by Vehicle Application Coverage Tool, AZ NYA — Parts Inquiry App, ACES Differential Automation, and the nine existing projects. No framework, dependency installation, or build command is required.
 
 ## Add a project
 
@@ -30,6 +30,7 @@ Adding a repository to GitHub does not automatically add it to this website: the
 ## Edit the website
 
 - `index.html`: profile, introduction, and contact links.
+- `az-nya/index.html` and `assets/css/az-nya.css`: AZ NYA app case study with real UI screenshots and fictional sample data.
 - `projects.json`: project titles, descriptions, tags, images, links, and display order.
 - `assets/css/portfolio.css`: visual design and responsive layouts.
 - `assets/js/portfolio.js`: project gallery rendering and error handling.

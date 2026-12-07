@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AZ NYA is a Windows parts inquiry application built by Can Kuvelet. Explore the actual interface, from Excel workbook selection and editable mappings to matching results and review reasons.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="AZ NYA — Parts Inquiry App | Can Kuvelet">
+  <meta property="og:description" content="From an inherited Access macro to a shared desktop app for matching vehicle inquiries to parts and availability.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kuvelet.github.io/portfolio/az-nya/">
+  <meta property="og:image" content="https://kuvelet.github.io/portfolio/images/az-nya-workbook.png">
+  <title>AZ NYA — Parts Inquiry App | Can Kuvelet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23243e36'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial' font-size='23' fill='%23ffffff'%3ECK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/az-nya.css?v=app-20261207">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to project</a>
+  <div class="page">
+    <nav class="top-nav" aria-label="Portfolio navigation">
+      <a href="../#work"><span aria-hidden="true">←</span> Selected work</a>
+      <a class="author" href="../">Can Kuvelet</a>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <p class="eyebrow">Business systems · Workflow automation</p>
+        <h1>AZ NYA <span>— Parts Inquiry App</span></h1>
+        <p class="lead">Turn a vehicle inquiry workbook into a report of matching parts, branded equivalents, and availability.</p>
+        <p class="intro-story">I rebuilt an inherited Microsoft Access workflow as a shared Windows application—from understanding its queries and clarifying the matching rules to designing a tool coworkers can use.</p>
+        <ul class="tags" aria-label="Technologies"><li>C# / .NET</li><li>Windows Forms</li><li>SQL Server</li><li>Excel</li></ul>
+      </header>
+
+      <section class="workflow-step first-step" id="workbook" aria-labelledby="workbook-heading">
+        <div class="step-heading">
+          <span class="step-number" aria-hidden="true">01</span>
+          <div><h2 id="workbook-heading">Select a workbook. See what’s inside.</h2><p>Preview its sheets and check for missing part mappings. Every sheet is processed; the original inquiry information stays intact.</p></div>
+        </div>
+        <figure class="app-figure hero-figure">
+          <a class="screenshot-link" href="../images/az-nya-workbook.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot of the AZ NYA Workbook page">
+            <img src="../images/az-nya-workbook.png" width="1266" height="793" fetchpriority="high" alt="The actual AZ NYA desktop application, showing workbook selection, a worksheet preview, and fictional vehicle and part inquiries.">
+          </a>
+          <figcaption><span>The Workbook page, with fictional sample inquiries.</span><a href="../images/az-nya-workbook.png" target="_blank" rel="noopener noreferrer">View full size <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <aside class="demo-note" aria-label="About the demonstration">
+          <span class="note-label">About these screens</span>
+          <p>These are captures of the actual application interface with fictional records. Sample results were prepared using the application’s matching and report code without a live SQL connection. Contact and connection labels are adapted for the portfolio; new submissions are disabled in this demonstration.</p>
+        </aside>
+      </section>
+
+      <section class="workflow-step" id="mappings" aria-labelledby="mappings-heading">
+        <div class="step-heading">
+          <span class="step-number" aria-hidden="true">02</span>
+          <div><h2 id="mappings-heading">Keep the lookup rules in the app.</h2><p>The team can maintain the part-group mappings and availability descriptions directly. Valid edits save for future runs, while each submitted job keeps a copy of the mappings it used.</p></div>
+        </div>
+        <figure class="app-figure">
+          <a class="screenshot-link" href="../images/az-nya-mappings.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot of the AZ NYA Part mappings page">
+            <img src="../images/az-nya-mappings.png" width="1266" height="793" loading="lazy" alt="The actual AZ NYA Part mappings page, with an editable grid connecting fictional input part groups to catalog part-type IDs.">
+          </a>
+          <figcaption><span>Part mappings connect the requested component to its catalog ID.</span><a href="../images/az-nya-mappings.png" target="_blank" rel="noopener noreferrer">View full size <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </section>
+
+      <section class="workflow-step" id="results" aria-labelledby="results-heading">
+        <div class="step-heading">
+          <span class="step-number" aria-hidden="true">03</span>
+          <div><h2 id="results-heading">Follow the run. Open the report.</h2><p>Percentage progress and run history show where the work stands. A completed run opens a folder containing one comprehensive Excel report and a copy of the original input.</p></div>
+        </div>
+        <figure class="app-figure">
+          <a class="screenshot-link" href="../images/az-nya-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot of the AZ NYA Run and results page">
+            <img src="../images/az-nya-results.png" width="1266" height="793" loading="lazy" alt="The actual AZ NYA Run and results page displaying a completed prepared sample: eight inquiries, seven OK, one REVIEW, and a button to open the report folder.">
+          </a>
+          <figcaption><span>Prepared sample results from the real matching code, using fictional records.</span><a href="../images/az-nya-results.png" target="_blank" rel="noopener noreferrer">View full size <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <div class="result-note">
+          <h3>Eight inquiries. Nine answers.</h3>
+          <p>This sample has eight inquiries across two sheets: seven are OK and one needs REVIEW. It produces nine report rows because one inquiry has two matching answers. Both stay visible under the same <code>Meta_ID</code>, while run history counts the original inquiry once.</p>
+        </div>
+        <div class="answer-example">
+          <table>
+            <caption>Example from the demonstration report: inquiry 2, a 2023 Ford F-150 XLT throttle position sensor request with no engine ID supplied.</caption>
+            <thead><tr><th scope="col">Meta_ID</th><th scope="col">Base part</th><th scope="col">DUR part</th><th scope="col">Availability / status</th></tr></thead>
+            <tbody><tr><td>2</td><td>DEMO-BASE-T02A</td><td>DEMO-TPS-201</td><td>Part Available <span class="answer-status">OK</span></td></tr><tr><td>2</td><td>DEMO-BASE-T02B</td><td>DEMO-TPS-202</td><td>Part Available <span class="answer-status">OK</span></td></tr></tbody>
+          </table>
+          <p>Selected output columns. These vehicle IDs, parts, and applications are fictional; the example illustrates reporting behavior, not real-world fitment.</p>
+        </div>
+      </section>
+
+      <section class="project-story" aria-labelledby="story-heading">
+        <div class="story-heading"><p class="eyebrow">The work behind the interface</p><h2 id="story-heading">Understand the process. <br>Make the decisions explicit.</h2></div>
+        <div class="story-body">
+          <p>The Access macro used a sequence of saved queries and updates. Tracing individual inquiries exposed ambiguous updates with several possible part matches and joins that did not consistently preserve the requested part type.</p>
+          <p>I worked through those cases and defined explicit rules. Every lookup keeps the vehicle and part type together, then follows the agreed engine and submodel matching order. Distinct answers remain visible, with the matching level and review reasons explained in the report.</p>
+          <p>A confirmed engine or submodel conflict flags the answer for review while keeping the part visible. Multiple matching parts alone are OK.</p>
+          <p class="contribution">My work covered process investigation, business rules, the desktop experience, report design, shared deployment, and verification. I used AI coding assistance while defining requirements, directing changes, and reviewing the application’s behavior.</p>
+        </div>
+      </section>
+
+      <section class="delivery" aria-labelledby="delivery-heading">
+        <div><p class="eyebrow">Built for a shared workflow</p><h2 id="delivery-heading">One processing host. <br>A shared app for the team.</h2></div>
+        <div class="delivery-body">
+          <p>Coworkers open the app from a shared shortcut without direct SQL access or a separate .NET installation. A host worker handles queued jobs one at a time; closing the desktop app does not cancel a submitted job.</p>
+          <p>SQL Server retrieves the relevant catalog records. The .NET processor applies the matching rules and creates the workbook. Each run retains its input, mappings, catalog extract, and matching evidence.</p>
+          <p>The application is deployed internally on Windows. It depends on the configured data sources, network storage, and processing host, and produces reports without updating the source catalog.</p>
+        </div>
+      </section>
+
+      <section class="validation" aria-labelledby="validation-heading">
+        <div class="validation-heading"><p class="eyebrow">Recorded validation · December 2026</p><h2 id="validation-heading">Checked with a complete workbook.</h2></div>
+        <div class="validation-facts">
+          <div><strong>98,209</strong><span>original inquiries</span></div>
+          <div><strong>9</strong><span>worksheets</span></div>
+          <div><strong>452</strong><span>passing checks</span></div>
+        </div>
+        <p class="validation-note">The December 3 validation produced 113,272 output rows, including matching alternatives. These figures describe tested workload and implementation checks; time savings and financial impact have not been measured. <a href="https://github.com/Kuvelet/Catalog-Inquiry-Automation/blob/main/docs/verification.md">Read the verification details <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section class="next-link" aria-label="Project documentation">
+        <div><h2>Explore the implementation decisions.</h2><p>The project documentation covers the application, matching rules, architecture, and verification.</p></div>
+        <a class="button" href="https://github.com/Kuvelet/Catalog-Inquiry-Automation">Read project documentation <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer><span>Can Kuvelet</span><a href="../#work">Back to selected work <span aria-hidden="true">↗</span></a></footer>
+  </div>
+</body>
+</html>

@@ -9,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=az-nya-20261207', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=az-nya-app-20261207', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -27,7 +27,7 @@ async function renderProjects() {
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', `${project.title} — view project on GitHub (opens in a new tab)`);
+      link.setAttribute('aria-label', `${project.title} — ${url.hostname === "github.com" ? "view project on GitHub" : "explore the project"} (opens in a new tab)`);
       const imageWrap = document.createElement('div');
       imageWrap.className = 'project-image-wrap';
       const image = document.createElement('img');
@@ -55,7 +55,7 @@ async function renderProjects() {
       tags.className = 'tags';
       tags.setAttribute('aria-label', 'Technologies');
       project.tags.forEach(tag => tags.append(textElement('li', '', tag)));
-      bottom.append(tags, textElement('span', 'project-action', (project.demoUrl || project.walkthroughUrl) ? 'View code ↗' : 'View project'));
+      bottom.append(tags, textElement('span', 'project-action', project.action || ((project.demoUrl || project.walkthroughUrl) ? 'View code ↗' : 'View project')));
       link.append(imageWrap, meta, heading, textElement('p', 'project-description', project.description), bottom);
       article.append(link);
       if (project.demoUrl) {
