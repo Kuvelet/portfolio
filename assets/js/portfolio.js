@@ -9,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=az-nya-animated-20261207-r2', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=az-nya-recording-20261207', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -22,6 +22,7 @@ async function renderProjects() {
       if (url.protocol !== 'https:') throw new Error('Project URLs must use HTTPS.');
       const article = document.createElement('article');
       article.className = 'project';
+      if (project.previewStyle === 'plain') article.classList.add('project--plain');
       const link = document.createElement('a');
       link.className = 'project-link';
       link.href = url.href;
@@ -42,6 +43,47 @@ async function renderProjects() {
       image.loading = index < 2 ? 'eager' : 'lazy';
       image.decoding = 'async';
       imageWrap.append(image);
+      if (project.video) {
+        const video = document.createElement('video');
+        video.className = 'project-video';
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.poster = project.poster || project.image;
+        video.hidden = true;
+        video.setAttribute('aria-hidden', 'true');
+        video.tabIndex = -1;
+        imageWrap.classList.add('project-image-wrap--video');
+        imageWrap.append(video);
+        // Keep the image beneath the recording as the accessible description and fallback.
+        // Reduced-motion visitors do not request the video at all.
+        let playAttempt = 0;
+        const updateVideo = () => {
+          const attempt = ++playAttempt;
+          if (motionPreference.matches) {
+            video.hidden = true;
+            video.pause();
+            if (video.hasAttribute('src')) {
+              video.removeAttribute('src');
+              video.load();
+            }
+            return;
+          }
+          if (!video.hasAttribute('src')) video.src = project.video;
+          video.play().catch(() => {
+            if (attempt === playAttempt) video.hidden = true;
+          });
+        };
+        video.addEventListener('playing', () => {
+          if (!motionPreference.matches) video.hidden = false;
+        });
+        video.addEventListener('error', () => { video.hidden = true; });
+        motionPreference.addEventListener('change', updateVideo);
+        updateVideo();
+      }
       const meta = document.createElement('div');
       meta.className = 'project-meta';
       meta.append(textElement('span', 'project-category', project.category || 'Project'), textElement('span', 'project-number', String(index + 1).padStart(2, '0')));

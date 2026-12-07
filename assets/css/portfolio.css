@@ -31,6 +31,13 @@ main{min-width:0;padding:44px clamp(28px,4.1vw,76px) 28px}
 .project-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
 .project-image[src*="sistertwin-live"]{object-fit:contain;background:#edf2f6}
 .project-link:hover .project-image{transform:scale(1.035)}
+.project-image-wrap--video{position:relative}
+.project-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.project-video[hidden]{display:none}
+.project--plain .project-link{border-radius:0;box-shadow:none}
+.project--plain .project-image-wrap{aspect-ratio:1264/760;border:0;border-radius:0;box-shadow:none;background:transparent}
+.project--plain .project-image{object-fit:contain}
+.project--plain .project-link:hover .project-image{transform:none}
 .project-meta{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 9px;font-size:10px;line-height:1.5;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
 .project-number{font-variant-numeric:tabular-nums;color:#747c74}
 h3{font-size:21px;line-height:1.25;font-weight:550;letter-spacing:-.55px;margin:0 0 10px;display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
