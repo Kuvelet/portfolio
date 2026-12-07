@@ -25,8 +25,8 @@
     "category": "Desktop applications and workflow automation",
     "description": "A Windows app for turning vehicle and part inquiries into matching parts and availability reports. I rebuilt the Access workflow, defined the matching rules, and delivered a shared app for coworkers.",
     "tags": ["C# / .NET", "SQL Server", "Excel"],
-    "image": "images/az-nya-preview.gif?v=animated-20261207",
-    "poster": "images/az-nya-preview.png?v=animated-20261207",
+    "image": "images/az-nya-preview.gif?v=animated-20261207-r2",
+    "poster": "images/az-nya-preview.png?v=animated-20261207-r2",
     "imageAlt": "Animated AZ NYA walkthrough: workbook selection, part mappings, and completed results. Actual app captures with fictional sample data and prepared offline results.",
     "url": "https://kuvelet.github.io/portfolio/az-nya/",
     "action": "Explore the app"
