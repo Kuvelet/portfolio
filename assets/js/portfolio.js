@@ -9,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=uniform-borders-20261208', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=standard-covers-20261208', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -22,7 +22,6 @@ async function renderProjects() {
       if (url.protocol !== 'https:') throw new Error('Project URLs must use HTTPS.');
       const article = document.createElement('article');
       article.className = 'project';
-      if (project.previewStyle === 'plain') article.classList.add('project--plain');
       const link = document.createElement('a');
       link.className = 'project-link';
       link.href = url.href;

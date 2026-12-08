@@ -27,20 +27,16 @@ main{min-width:0;padding:44px clamp(28px,4.1vw,76px) 28px}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 28px}
 .project{min-width:0;display:flex;flex-direction:column}
 .project-link{display:flex;flex-direction:column;flex:1;border-radius:8px}
-.project-image-wrap{position:relative;isolation:isolate;aspect-ratio:16/10;background:#e4e8e2;border-radius:8px;overflow:hidden;border:1px solid transparent;clip-path:inset(0 round 8px)}
+.project-image-wrap{position:relative;isolation:isolate;aspect-ratio:16/10;background:#fff;border-radius:8px;overflow:hidden;border:0;clip-path:inset(0 round 8px)}
 /* Paint the same outline above images and videos, including during hover zoom. */
-.project-image-wrap::after{content:"";position:absolute;inset:0;border:1px solid #cdd2cc;border-radius:inherit;pointer-events:none;z-index:2}
+.project-image-wrap::after{content:"";position:absolute;inset:0;border:2px solid #cdd2cc;border-radius:inherit;pointer-events:none;z-index:2}
 .project-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
 .project-link:hover .project-image,.project-link:hover .project-video{transform:scale(1.035)}
-.project-image-wrap--video{background:#fff}
 .project-image-wrap--video .project-image{object-fit:contain}
 /* Mask subpixel video-edge seams without changing the app's scale or layout. */
 .project-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#fff;clip-path:inset(1px);pointer-events:none;transition:transform .3s ease}
 .project-video[hidden]{display:none}
 .project-image-wrap--playing > .project-image{opacity:0}
-.project--plain .project-image-wrap{aspect-ratio:1264/760;background:transparent}
-.project--plain .project-image{object-fit:contain}
-.project--plain .project-link:hover .project-image,.project--plain .project-link:hover .project-video{transform:none}
 .project-meta{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 9px;font-size:10px;line-height:1.5;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
 .project-number{font-variant-numeric:tabular-nums;color:#747c74}
 h3{font-size:21px;line-height:1.25;font-weight:550;letter-spacing:-.55px;margin:0 0 10px;display:flex;gap:14px;justify-content:space-between;align-items:flex-start}

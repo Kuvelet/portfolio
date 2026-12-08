@@ -50,7 +50,6 @@
     "image": "images/qdb-preview.png?v=animated-cover-20261208",
     "poster": "images/qdb-preview.png?v=animated-cover-20261208",
     "video": "images/qdb-preview.mp4?v=animated-cover-20261208",
-    "previewStyle": "plain",
     "imageAlt": "Looping preview of actual completed QDB application and real email-report screenshots. Internal details are hidden; this is a screenshot animation, not a screen recording.",
     "url": "https://github.com/Kuvelet/QDB-Mapping-Impact-Reporting"
   },
