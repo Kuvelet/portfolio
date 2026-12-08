@@ -9,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=animated-cover-20261208', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=sistertwin-plain-20261208', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -23,6 +23,7 @@ async function renderProjects() {
       const article = document.createElement('article');
       article.className = 'project';
       if (project.previewStyle === 'plain') article.classList.add('project--plain');
+      if (project.previewStyle === 'sistertwin') article.classList.add('project--sistertwin');
       const link = document.createElement('a');
       link.className = 'project-link';
       link.href = url.href;
