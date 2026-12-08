@@ -48,7 +48,7 @@
     "category": "Catalog automation and analysis",
     "description": "Connects QDB mapping progress with vehicle application data to show what is mapped, what still needs attention, and where the remaining work could have the greatest impact. Automates collection, SQL analysis, Excel reporting, and email review.",
     "tags": ["Python", "SQL Server", "Playwright"],
-    "image": "images/qdb-mapping-impact.png?v=real-run-20261208",
+    "image": "images/qdb-mapping-impact.png?v=clean-capture-20261208",
     "imageAlt": "Actual QDB application after a completed report run; internal connection details and local report paths are hidden for the portfolio screenshot.",
     "url": "https://github.com/Kuvelet/QDB-Mapping-Impact-Reporting"
   },
