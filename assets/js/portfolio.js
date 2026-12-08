@@ -2,9 +2,6 @@
 async function renderProjects() {
   const grid = document.getElementById('projects');
   const status = document.getElementById('load-status');
-  const previewToggle = document.getElementById('preview-toggle');
-  let previewsPaused = false;
-  const previewUpdates = [];
   const textElement = (tag, className, text) => {
     const element = document.createElement(tag);
     element.className = className;
@@ -12,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=video-single-layer-20261208', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=uniform-borders-20261208', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -36,10 +33,7 @@ async function renderProjects() {
       imageWrap.className = 'project-image-wrap';
       const image = document.createElement('img');
       image.className = 'project-image';
-      // Play by default; visitors can explicitly pause all previews.
-      const updateImage = () => { image.src = previewsPaused && project.poster ? project.poster : project.image; };
-      updateImage();
-      previewUpdates.push(updateImage);
+      image.src = project.image;
       image.alt = project.imageAlt || '';
       image.width = 800;
       image.height = 500;
@@ -62,34 +56,14 @@ async function renderProjects() {
         imageWrap.classList.add('project-image-wrap--video');
         imageWrap.append(video);
         // Keep the image as the accessible description and fallback; show only one visual layer.
-        // Paused previews use the still image and do not request the video.
         const showVideo = (visible) => {
           video.hidden = !visible;
           imageWrap.classList.toggle('project-image-wrap--playing', visible);
         };
-        let playAttempt = 0;
-        const updateVideo = () => {
-          const attempt = ++playAttempt;
-          if (previewsPaused) {
-            showVideo(false);
-            video.pause();
-            if (video.hasAttribute('src')) {
-              video.removeAttribute('src');
-              video.load();
-            }
-            return;
-          }
-          if (!video.hasAttribute('src')) video.src = project.video;
-          video.play().catch(() => {
-            if (attempt === playAttempt) showVideo(false);
-          });
-        };
-        video.addEventListener('playing', () => {
-          if (!previewsPaused) showVideo(true);
-        });
+        video.addEventListener('playing', () => { showVideo(true); });
         video.addEventListener('error', () => { showVideo(false); });
-        previewUpdates.push(updateVideo);
-        updateVideo();
+        video.src = project.video;
+        video.play().catch(() => { showVideo(false); });
       }
       const meta = document.createElement('div');
       meta.className = 'project-meta';
@@ -126,12 +100,6 @@ async function renderProjects() {
       cards.append(article);
     });
     grid.replaceChildren(cards);
-    previewToggle.hidden = false;
-    previewToggle.addEventListener('click', () => {
-      previewsPaused = !previewsPaused;
-      previewToggle.textContent = previewsPaused ? 'Play previews' : 'Pause previews';
-      previewUpdates.forEach(update => update());
-    });
     document.querySelector('.project-count').textContent = `${projects.length} projects`;
     status.hidden = true;
   } catch (error) {
