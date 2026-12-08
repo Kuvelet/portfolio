@@ -16,8 +16,8 @@
     "description": "A desktop application that identifies where parts cataloged for one vehicle may also apply to a related vehicle but are missing from its catalog coverage. It validates vehicle identities against VCdb and produces reports supporting review and preparation of import files.",
     "tags": ["SQL Server", "Python", "C# / .NET"],
     "previewStyle": "sistertwin",
-    "image": "images/sistertwin-live.gif?v=wide-20261208",
-    "poster": "images/sistertwin-live.png?v=wide-20261208",
+    "image": "images/sistertwin-live.gif?v=clean-20261208",
+    "poster": "images/sistertwin-live.png?v=clean-20261208",
     "imageAlt": "Actual SisterTwin Windows app generating a real report: vehicle list, live processing, completion and the resulting gap report. Waiting time shortened; no simulation.",
     "url": "https://github.com/Kuvelet/SisterTwin-Vehicles"
   },
