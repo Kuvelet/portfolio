@@ -9,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=parts-cover-match-20261208', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=video-single-layer-20261208', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -58,13 +58,17 @@ async function renderProjects() {
         video.tabIndex = -1;
         imageWrap.classList.add('project-image-wrap--video');
         imageWrap.append(video);
-        // Keep the image beneath the recording as the accessible description and fallback.
+        // Keep the image as the accessible description and fallback; show only one visual layer.
         // Reduced-motion visitors do not request the video at all.
+        const showVideo = (visible) => {
+          video.hidden = !visible;
+          imageWrap.classList.toggle('project-image-wrap--playing', visible);
+        };
         let playAttempt = 0;
         const updateVideo = () => {
           const attempt = ++playAttempt;
           if (motionPreference.matches) {
-            video.hidden = true;
+            showVideo(false);
             video.pause();
             if (video.hasAttribute('src')) {
               video.removeAttribute('src');
@@ -74,13 +78,13 @@ async function renderProjects() {
           }
           if (!video.hasAttribute('src')) video.src = project.video;
           video.play().catch(() => {
-            if (attempt === playAttempt) video.hidden = true;
+            if (attempt === playAttempt) showVideo(false);
           });
         };
         video.addEventListener('playing', () => {
-          if (!motionPreference.matches) video.hidden = false;
+          if (!motionPreference.matches) showVideo(true);
         });
-        video.addEventListener('error', () => { video.hidden = true; });
+        video.addEventListener('error', () => { showVideo(false); });
         motionPreference.addEventListener('change', updateVideo);
         updateVideo();
       }
