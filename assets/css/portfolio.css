@@ -62,3 +62,6 @@ h3{font-size:21px;line-height:1.25;font-weight:550;letter-spacing:-.55px;margin:
 @media(min-width:901px){.layout{max-width:1180px}.profile{padding:44px 48px 28px}.bio{max-width:none}.bio p{text-wrap:wrap}main{padding:36px 48px 28px}.project-grid{gap:46px 32px}}
 @media(max-width:560px){.profile{padding:24px}.profile-content{column-gap:18px;grid-template-columns:66px 1fr}.portrait{width:66px;height:66px}h1{font-size:26px}.specialties{font-size:13px}.specialties br{display:block}.bio{font-size:13px;line-height:1.8}main{padding:28px 24px}.section-label{letter-spacing:1px;font-size:9px;gap:8px}.work-heading>p{font-size:13px}.project-grid{grid-template-columns:1fr;gap:38px}.project-image-wrap{aspect-ratio:16/10}.project-meta{margin-top:17px}h3{font-size:22px}.project-description{font-size:14px}.project-action{font-size:12px}.tags li{font-size:11px}.work-footer{margin-top:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+.preview-toggle{margin-top:14px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.preview-toggle:hover{color:var(--ink);border-color:var(--muted)}

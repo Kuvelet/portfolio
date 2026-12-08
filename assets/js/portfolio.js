@@ -2,6 +2,9 @@
 async function renderProjects() {
   const grid = document.getElementById('projects');
   const status = document.getElementById('load-status');
+  const previewToggle = document.getElementById('preview-toggle');
+  let previewsPaused = false;
+  const previewUpdates = [];
   const textElement = (tag, className, text) => {
     const element = document.createElement(tag);
     element.className = className;
@@ -33,10 +36,10 @@ async function renderProjects() {
       imageWrap.className = 'project-image-wrap';
       const image = document.createElement('img');
       image.className = 'project-image';
-      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const updateImage = () => { image.src = motionPreference.matches && project.poster ? project.poster : project.image; };
+      // Play by default; visitors can explicitly pause all previews.
+      const updateImage = () => { image.src = previewsPaused && project.poster ? project.poster : project.image; };
       updateImage();
-      motionPreference.addEventListener("change", updateImage);
+      previewUpdates.push(updateImage);
       image.alt = project.imageAlt || '';
       image.width = 800;
       image.height = 500;
@@ -59,7 +62,7 @@ async function renderProjects() {
         imageWrap.classList.add('project-image-wrap--video');
         imageWrap.append(video);
         // Keep the image as the accessible description and fallback; show only one visual layer.
-        // Reduced-motion visitors do not request the video at all.
+        // Paused previews use the still image and do not request the video.
         const showVideo = (visible) => {
           video.hidden = !visible;
           imageWrap.classList.toggle('project-image-wrap--playing', visible);
@@ -67,7 +70,7 @@ async function renderProjects() {
         let playAttempt = 0;
         const updateVideo = () => {
           const attempt = ++playAttempt;
-          if (motionPreference.matches) {
+          if (previewsPaused) {
             showVideo(false);
             video.pause();
             if (video.hasAttribute('src')) {
@@ -82,10 +85,10 @@ async function renderProjects() {
           });
         };
         video.addEventListener('playing', () => {
-          if (!motionPreference.matches) showVideo(true);
+          if (!previewsPaused) showVideo(true);
         });
         video.addEventListener('error', () => { showVideo(false); });
-        motionPreference.addEventListener('change', updateVideo);
+        previewUpdates.push(updateVideo);
         updateVideo();
       }
       const meta = document.createElement('div');
@@ -123,6 +126,12 @@ async function renderProjects() {
       cards.append(article);
     });
     grid.replaceChildren(cards);
+    previewToggle.hidden = false;
+    previewToggle.addEventListener('click', () => {
+      previewsPaused = !previewsPaused;
+      previewToggle.textContent = previewsPaused ? 'Play previews' : 'Pause previews';
+      previewUpdates.forEach(update => update());
+    });
     document.querySelector('.project-count').textContent = `${projects.length} projects`;
     status.hidden = true;
   } catch (error) {
