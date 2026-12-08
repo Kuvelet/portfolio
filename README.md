@@ -27,6 +27,8 @@ Separate objects with commas; don't add a trailing comma after the last object. 
 
 Adding a repository to GitHub does not automatically add it to this website: the entry in `projects.json` controls what appears here.
 
+The QDB cover loops the actual app and email-report screenshots with the same plain video presentation as Parts Inquiry. A still image is shown for reduced-motion preferences; a GIF version is also available in `images/qdb-preview.gif`.
+
 ## Edit the website
 
 - `index.html`: profile, introduction, and contact links.
