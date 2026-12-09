@@ -11,9 +11,9 @@
     "walkthroughUrl": "https://kuvelet.github.io/portfolio/walkthrough/"
   },
   {
-    "title": "Vehicle Application Coverage Tool",
+    "title": "Parts Catalog Gap Detection System",
     "category": "Catalog automation and analysis",
-    "description": "A desktop application that identifies where parts cataloged for one vehicle may also apply to a related vehicle but are missing from its catalog coverage. It validates vehicle identities against VCdb and produces reports supporting review and preparation of import files.",
+    "description": "A desktop application that compares related vehicles to identify missing catalog coverage, evaluates candidate part applications, and generates reports supporting catalog updates.",
     "tags": ["SQL Server", "Python", "C# / .NET"],
     "image": "images/sistertwin-live.gif?v=edges-20261208",
     "poster": "images/sistertwin-live.png?v=edges-20261208",
