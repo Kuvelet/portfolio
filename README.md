@@ -2,7 +2,7 @@
 
 Live website: https://kuvelet.github.io/portfolio/
 
-A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Vehicle Application Coverage Tool, Parts Inquiry App, ACES Differential Automation, QDB Mapping & Catalog Impact Reporting, and the nine existing projects. No framework, dependency installation, or build command is required.
+A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, QDB Mapping & Catalog Impact Reporting, and the nine existing projects. No framework, dependency installation, or build command is required.
 
 ## Add a project
 
