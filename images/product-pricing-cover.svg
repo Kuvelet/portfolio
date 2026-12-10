@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title description">
+  <title id="title">Multi-Site Product Pricing Collection</title>
+  <desc id="description">Illustrative diagram of five independent retailer scrapers producing separate CSV observations. No application screenshot or live prices are shown.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7a978a"/></marker>
+  </defs>
+  <rect width="800" height="500" fill="#fff"/>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="44" y="53" font-size="13" letter-spacing="2" fill="#606962">PRODUCT DATA COLLECTION</text>
+    <text x="44" y="101" font-size="31" font-weight="600" letter-spacing="-.8" fill="#25352f">Five sources. Structured observations.</text>
+    <g fill="#f4f5ef" stroke="#dedfd6">
+      <rect x="44" y="140" width="233" height="48" rx="5"/>
+      <rect x="44" y="199" width="233" height="48" rx="5"/>
+      <rect x="44" y="258" width="233" height="48" rx="5"/>
+      <rect x="44" y="317" width="233" height="48" rx="5"/>
+      <rect x="44" y="376" width="233" height="48" rx="5"/>
+    </g>
+    <g font-size="18" fill="#25352f">
+      <text x="64" y="171">RockAuto</text>
+      <text x="64" y="230">AutoZone Mexico</text>
+      <text x="64" y="289">NAPA</text>
+      <text x="64" y="348">Advance Auto Parts</text>
+      <text x="64" y="407">MSC Industrial Supply</text>
+    </g>
+    <g fill="none" stroke="#7a978a" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M291 164H388"/><path d="M291 223H388"/><path d="M291 282H388"/><path d="M291 341H388"/><path d="M291 400H388"/>
+    </g>
+    <rect x="408" y="140" width="348" height="288" rx="6" fill="#f4f5ef" stroke="#dedfd6"/>
+    <text x="431" y="175" font-size="18" font-weight="600" fill="#315e4c">Separate CSV outputs</text>
+    <path d="M431 191H733" stroke="#dedfd6"/>
+    <g font-size="16" fill="#25352f">
+      <text x="431" y="222">Product identifiers</text>
+      <text x="431" y="263">Price observations</text>
+      <text x="431" y="304">Source links</text>
+      <text x="431" y="345">Site-specific context</text>
+    </g>
+    <g fill="#315e4c"><circle cx="719" cy="216" r="4"/><circle cx="719" cy="257" r="4"/><circle cx="719" cy="298" r="4"/><circle cx="719" cy="339" r="4"/></g>
+    <text x="431" y="402" font-size="13" fill="#606962">Python · HTTP parsing · Browser automation</text>
+    <text x="44" y="463" font-size="12" fill="#606962">ILLUSTRATIVE WORKFLOW</text>
+    <text x="756" y="463" font-size="12" text-anchor="end" fill="#606962">Can Kuvelet</text>
+  </g>
+</svg>

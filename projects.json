@@ -54,6 +54,16 @@
     "url": "https://github.com/Kuvelet/QDB-Mapping-Impact-Reporting"
   },
   {
+    "title": "Multi-Site Product Pricing Collection",
+    "category": "Web automation and data collection",
+    "description": "Five Python scrapers turn retailer listings into structured product and price observations, with site-specific handling for identifiers, store context, clearance prices, and incremental saving.",
+    "tags": ["Python", "Playwright", "Data collection"],
+    "image": "images/product-pricing-cover.svg",
+    "imageAlt": "Illustrated workflow connecting five retailer scrapers to separate CSV observations; this is a diagram, not an application screenshot.",
+    "url": "https://kuvelet.github.io/portfolio/scraping/",
+    "action": "Explore the project"
+  },
+  {
     "title": "Automated Parts Catalog",
     "category": "Data engineering",
     "description": "Combines vehicle fitment and cross-reference data into a structured aftermarket catalog, with repeatable SQL workflows for Buyers Guide and Master Cross outputs.",

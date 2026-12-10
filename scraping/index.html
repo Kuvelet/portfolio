@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five Python scrapers by Can Kuvelet collect retailer product and price observations, addressing product identity, store context, clearance pricing and incremental saving.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Multi-Site Product Pricing Collection | Can Kuvelet">
+  <meta property="og:description" content="Five independent retailer scrapers, with site-specific extraction and structured observations for review.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kuvelet.github.io/portfolio/scraping/">
+  <title>Multi-Site Product Pricing Collection | Can Kuvelet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23243e36'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial' font-size='23' fill='%23ffffff'%3ECK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/az-nya.css?v=recording-20261207">
+  <link rel="stylesheet" href="../assets/css/scraping.css?v=20261210">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to project</a>
+  <div class="page">
+    <nav class="top-nav" aria-label="Portfolio navigation">
+      <a href="../#work"><span aria-hidden="true">←</span> Selected work</a>
+      <a class="author" href="../">Can Kuvelet</a>
+    </nav>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <p class="eyebrow">Web automation · Product data collection</p>
+        <h1>Multi-Site Product Pricing Collection</h1>
+        <p class="lead">Turn retailer listings into structured observations while keeping the details that affect what a price means.</p>
+        <p class="intro-story">Five independent Python scrapers collect product and pricing information from RockAuto, AutoZone Mexico, NAPA, Advance Auto Parts, and MSC Industrial Supply. Each handles its website's identifiers, page behavior, and output requirements.</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Requests &amp; BeautifulSoup</li><li>CSV</li></ul>
+      </header>
+
+      <section class="project-story" aria-labelledby="problem-heading">
+        <div class="story-heading"><p class="eyebrow">The business problem</p><h2 id="problem-heading">A price needs context.</h2></div>
+        <div class="story-body">
+          <p>Product research can involve many listing pages, several identifiers for one item, and prices that depend on the selected store or promotion. Copying the amount alone loses information needed to judge whether an observation is useful.</p>
+          <p>I developed these collection workflows to bring product details and displayed prices into local tables for review. The projects share that purpose, while retaining separate code and output formats for each website.</p>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="workflow-heading">
+        <div class="section-heading"><p class="eyebrow">How the work flows</p><h2 id="workflow-heading">From a search or category to reviewable records.</h2><p>Each scraper follows this broad pattern. Its input, browser needs, and saving behavior depend on the source.</p></div>
+        <ol class="workflow" aria-label="Collection workflow">
+          <li><span class="flow-number" aria-hidden="true">01</span><h3>Choose the scope</h3><p>A part-number list, product links, or a category and page range.</p></li>
+          <li><span class="flow-number" aria-hidden="true">02</span><h3>Read the listings</h3><p>Request HTML directly or use a browser to load rendered product information.</p></li>
+          <li><span class="flow-number" aria-hidden="true">03</span><h3>Save observations</h3><p>Keep identifiers, source links and the fields supported by that scraper in CSV files.</p></li>
+          <li><span class="flow-number" aria-hidden="true">04</span><h3>Review the meaning</h3><p>Check product identity, price interpretation, missing values and collection scope.</p></li>
+        </ol>
+        <p class="figure-note">This diagram describes a shared approach. The five programs run independently; there is no combined scheduler or automatic cross-retailer product matching.</p>
+      </section>
+
+      <section class="case-section" id="implementations" aria-labelledby="implementations-heading">
+        <div class="section-heading"><p class="eyebrow">Five implementations</p><h2 id="implementations-heading">Different websites, different collection decisions.</h2></div>
+        <div class="scraper-list">
+          <article class="scraper"><div><h3>RockAuto</h3><p class="method">HTTP requests · HTML parsing</p></div><p class="description">Searches input part numbers and collects returned manufacturer listings. Requested and listed numbers remain separate. A fresh run file and cumulative history retain repeated observations.</p><a class="repo-link" href="https://github.com/Kuvelet/RockAutoScraper">RockAuto repository <span aria-hidden="true">↗</span></a></article>
+          <article class="scraper"><div><h3>AutoZone Mexico</h3><p class="method">Browser automation · Store state</p></div><p class="description">Collects prices from part searches or product URLs after manual store selection. It separates retailer and manufacturer identifiers and carries saved browser state into replacement browser contexts.</p><a class="repo-link" href="https://github.com/Kuvelet/AutozoneScraper">AutoZone repository <span aria-hidden="true">↗</span></a></article>
+          <article class="scraper"><div><h3>NAPA</h3><p class="method">Rendered listings · Pagination</p></div><p class="description">Reads product cards after a manual ZIP or store step, then follows the Next Page control with a direct-navigation fallback. It appends history records and saves a snapshot after each page.</p><a class="repo-link" href="https://github.com/Kuvelet/NapaScraper">NAPA repository <span aria-hidden="true">↗</span></a></article>
+          <article class="scraper"><div><h3>Advance Auto Parts</h3><p class="method">Regular and clearance pricing</p></div><p class="description">Associates individual prices with their own labels so regular and clearance values stay distinct. The corrected extractor leaves ambiguous or conflicting categories blank.</p><a class="repo-link" href="https://github.com/Kuvelet/AdvanceAutoPartsScraper">AAP repository <span aria-hidden="true">↗</span></a></article>
+          <article class="scraper"><div><h3>MSC Industrial Supply</h3><p class="method">Category pages · Incremental saving</p></div><p class="description">Collects product and manufacturer numbers, descriptions, availability text and price text. Each new row is flushed to CSV. Reruns skip saved identifiers, so previously collected prices are not refreshed.</p><a class="repo-link" href="https://github.com/Kuvelet/Python_MSC_Catalog_Scraper">MSC repository <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="example-heading">
+        <div class="section-heading"><p class="eyebrow">One engineering problem in detail</p><h2 id="example-heading">Keep the regular price and clearance offer separate.</h2></div>
+        <p class="example-intro">A shared price box can contain both amounts and the word “Clearance.” Applying that label to every number can misclassify the regular price. The Advance Auto Parts correction instead uses evidence close to each price and keeps the two categories independent.</p>
+        <figure class="price-example">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Fictional price example table">
+            <table><caption>Fictional example of the Advance Auto Parts output fields</caption><thead><tr><th scope="col">Part number</th><th scope="col">Regular</th><th scope="col">Clearance</th><th scope="col">Effective</th></tr></thead><tbody><tr><td>DEMO123</td><td>$42.99</td><td>$15.95</td><td>$15.95</td></tr></tbody></table>
+          </div>
+          <figcaption>These are synthetic test values, not an observed offer. Effective price selects a resolved clearance amount first, otherwise regular. The test suite also checks equal amounts, reversed display order, hidden values and conflicting labels.</figcaption>
+        </figure>
+        <div class="interpretation">
+          <div><h3>A returned result needs an identity check.</h3><p>RockAuto searches can return different part numbers from the requested number. Keeping both fields visible supports review; collection alone does not establish interchangeability.</p></div>
+          <div><h3>A saved price needs its source context.</h3><p>Store selection, promotions and core charges can affect interpretation. A core charge is an additional amount that may be refundable when the old part is returned. The RockAuto sample included a total with that charge.</p></div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="technology-heading">
+        <div class="section-heading"><p class="eyebrow">Technologies and design</p><h2 id="technology-heading">Use the collection method each source needs.</h2></div>
+        <table class="technology-table"><thead><tr><th scope="col">Technology</th><th scope="col">Role in the projects</th></tr></thead><tbody>
+          <tr><td>Python</td><td>Coordinates input handling, extraction, pacing and file persistence.</td></tr>
+          <tr><td>Requests, BeautifulSoup and lxml</td><td>Retrieve and parse RockAuto's search-page HTML without a browser interface.</td></tr>
+          <tr><td>Playwright and Chromium</td><td>Load rendered pages, support store interaction and operate pagination for the other four sites.</td></tr>
+          <tr><td>CSV and Jupyter</td><td>Provide portable observation files and a notebook interface to each collection workflow.</td></tr>
+          <tr><td>Offline fixtures and checks</td><td>Exercise selected parsing and storage behavior without making new website requests.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="project-story" aria-labelledby="contribution-heading">
+        <div class="story-heading"><p class="eyebrow">My contribution</p><h2 id="contribution-heading">Define the information. <br>Refine the behavior.</h2></div>
+        <div class="story-body">
+          <p>I defined the target searches and categories, supplied representative markup and error reports, and refined the required output fields through successive versions. Decisions included keeping requested and returned identifiers separate, allowing manual store selection, preserving price categories, and saving progress during collection.</p>
+          <p class="contribution">I used AI coding assistance while directing requirements and reviewing behavior. The repositories preserve the complete implementations, documented adaptations and offline evidence so the work can be inspected and recreated.</p>
+        </div>
+      </section>
+
+      <section class="validation" aria-labelledby="validation-heading">
+        <div class="validation-heading"><p class="eyebrow">Evidence and current status · December 2026</p><h2 id="validation-heading">Small live sample. Targeted offline checks.</h2></div>
+        <div class="validation-grid">
+          <div><h3>RockAuto live sample</h3><strong>3 queries · 12 listings</strong><p>The December 10 test returned nine priced listings and three whose source said out of stock. Some listed numbers differed from the query, and one total included a core charge.</p><a href="https://github.com/Kuvelet/RockAutoScraper/blob/main/docs/VALIDATION.md">Read the validation scope <span aria-hidden="true">↗</span></a></div>
+          <div><h3>Advance Auto Parts extraction</h3><strong>37 offline scenarios</strong><p>The corrected price extractor passed synthetic cases for label association, price order, hidden elements and ambiguity. These checks use a limited local model of webpage elements.</p><a href="https://github.com/Kuvelet/AdvanceAutoPartsScraper/blob/main/docs/IMPLEMENTATION.md">Read the extraction limits <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <p class="validation-note">AutoZone, NAPA and MSC are supported by source review and offline checks in this preparation. There were no new live runs of those projects or Advance Auto Parts. Offline results do not establish that current website layouts or a fresh browser environment will work unchanged.</p>
+        <p class="validation-note">Known limitations remain visible in each repository, including identifier matching, price parsing, duplicate observations and failure handling. The projects do not claim complete retailer coverage, normalized cross-site comparisons, or measured time savings.</p>
+      </section>
+
+      <section class="next-link" aria-label="Explore the source">
+        <div><h2>Explore each implementation.</h2><p>Each repository contains its code, notebook, examples and supporting documentation. Together they show the decisions behind collecting product data from different sources.</p></div>
+        <a class="button" href="#implementations">View the five repositories <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+    <footer><span>Can Kuvelet</span><a href="../#work">Back to selected work <span aria-hidden="true">↗</span></a></footer>
+  </div>
+</body>
+</html>

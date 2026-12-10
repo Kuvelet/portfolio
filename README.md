@@ -2,7 +2,7 @@
 
 Live website: https://kuvelet.github.io/portfolio/
 
-A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, Catalog Impact Reporting, and the nine existing projects. No framework, dependency installation, or build command is required.
+A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, Catalog Impact Reporting, Multi-Site Product Pricing Collection, and the nine existing projects. No framework, dependency installation, or build command is required.
 
 ## Add a project
 
@@ -33,6 +33,7 @@ The QDB cover loops the actual app and email-report screenshots with the same pl
 
 - `index.html`: profile, introduction, and contact links.
 - `az-nya/index.html` and `assets/css/az-nya.css`: AZ NYA app case study with real UI screenshots and fictional sample data.
+- `scraping/index.html` and `assets/css/scraping.css`: five independent retailer scrapers presented through one case study, with an illustrative workflow and fictional price example. `images/product-pricing-cover.svg` is a diagram, not a screenshot.
 - `projects.json`: project titles, descriptions, tags, images, links, and display order.
 - `assets/css/portfolio.css`: visual design and responsive layouts.
 - `assets/js/portfolio.js`: project gallery rendering and error handling.
