@@ -37,7 +37,7 @@ The scraping cover, `images/scraping-workspace.jpg`, shows the actual JupyterLab
 
 - `index.html`: profile, introduction, and contact links.
 - `az-nya/index.html` and `assets/css/az-nya.css`: AZ NYA app case study with real UI screenshots and fictional sample data.
-- `scraping/index.html` and `assets/css/scraping.css`: a concise project overview with five scraper descriptions, implementation details, sample output, and verification references. The page and gallery use the real JupyterLab screenshot described above; the earlier `images/product-pricing-cover.svg` diagram is retained as an unused asset.
+- `scraping/index.html` and `assets/css/scraping.css`: a concise project overview with five scraper descriptions, implementation details, and sample output. The page and gallery use the real JupyterLab screenshot described above; the earlier `images/product-pricing-cover.svg` diagram is retained as an unused asset.
 - `projects.json`: project titles, descriptions, tags, images, links, and display order.
 - `assets/css/portfolio.css`: visual design and responsive layouts.
 - `assets/js/portfolio.js`: project gallery rendering and error handling.
