@@ -43,7 +43,7 @@
     "url": "https://github.com/Kuvelet/ACES-Differential-Automation"
   },
   {
-    "title": "QDB Mapping & Catalog Impact Reporting",
+    "title": "Catalog Impact Reporting",
     "category": "Catalog automation and analysis",
     "description": "Connects QDB mapping progress with vehicle application data to show what is mapped, what still needs attention, and where the remaining work could have the greatest impact. Automates collection, SQL analysis, Excel reporting, and email review.",
     "tags": ["Python", "SQL Server", "Playwright"],
