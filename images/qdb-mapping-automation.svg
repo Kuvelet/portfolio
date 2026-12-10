@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Expert decisions, automated mapping, recorded outcomes</title>
+  <desc id="desc">Workflow illustration. Subject matter experts prepare Excel inputs with the note, selected QDB text, and zero, one, or two parameter values. Python and Selenium apply the supplied mapping in PIM and record success, skipped rows, or browser-step errors in CSV results. This is a diagram, not an application screenshot.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#6c8175" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#fff"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" fill="#25352f">
+    <!-- The nodes depict the workflow; the website supplies the cover outline. -->
+    <g transform="translate(66 140)">
+      <g fill="none" stroke="#315e4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="2" y="0" width="64" height="76" rx="5"/>
+        <path d="M3 22h62M24 23v52M45 23v52M3 41h62M3 58h62"/>
+      </g>
+      <text x="0" y="150" font-size="47" font-weight="600" letter-spacing="-1.5">Prepared Excel</text>
+      <text x="0" y="199" font-size="31" fill="#606962">Selected by SMEs</text>
+
+      <rect x="0" y="256" width="394" height="114" rx="12" fill="#f0f3ef"/>
+      <text x="24" y="302" font-size="33" font-weight="600">No parameters</text>
+      <text x="24" y="344" font-size="27" fill="#606962">Note + QDB text</text>
+
+      <rect x="0" y="392" width="394" height="114" rx="12" fill="#f0f3ef"/>
+      <text x="24" y="438" font-size="33" font-weight="600">One parameter</text>
+      <text x="24" y="480" font-size="27" fill="#606962">Note + QDB text + value</text>
+
+      <rect x="0" y="528" width="394" height="114" rx="12" fill="#f0f3ef"/>
+      <text x="24" y="574" font-size="33" font-weight="600">Two parameters</text>
+      <text x="24" y="616" font-size="27" fill="#606962">Note + QDB text + values</text>
+    </g>
+
+    <path d="M484 590h49" fill="none" stroke="#6c8175" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <g transform="translate(565 140)">
+      <g fill="none" stroke="#315e4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="0" y="6" width="85" height="64" rx="5"/>
+        <path d="M1 25h83M13 16h1M25 16h1M37 16h1M32 40l-10 9 10 9M53 40l10 9-10 9"/>
+      </g>
+      <text x="0" y="150" font-size="47" font-weight="600" letter-spacing="-1.5">PIM mapping</text>
+      <text x="0" y="199" font-size="31" fill="#606962">Python + Selenium</text>
+
+      <rect x="0" y="256" width="450" height="386" rx="12" fill="#eaf0eb"/>
+      <g fill="none" stroke="#b5c7bb" stroke-width="3">
+        <path d="M39 310v273"/>
+      </g>
+      <g fill="#315e4c">
+        <circle cx="39" cy="307" r="7"/>
+        <circle cx="39" cy="399" r="7"/>
+        <circle cx="39" cy="491" r="7"/>
+        <circle cx="39" cy="583" r="7"/>
+      </g>
+      <g font-size="32" font-weight="500">
+        <text x="65" y="318">Find exact note</text>
+        <text x="65" y="410">Select QDB text</text>
+        <text x="65" y="502">Enter parameters</text>
+        <text x="65" y="594">Save mapping</text>
+      </g>
+    </g>
+
+    <path d="M1039 590h49" fill="none" stroke="#6c8175" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <g transform="translate(1120 140)">
+      <g fill="none" stroke="#315e4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="0" y="0" width="64" height="76" rx="5"/>
+        <path d="m12 21 5 5 9-10M36 21h15m-39 22 5 5 9-10M36 43h15M14 63h37"/>
+      </g>
+      <text x="0" y="150" font-size="47" font-weight="600" letter-spacing="-1.5">Row outcomes</text>
+      <text x="0" y="199" font-size="31" fill="#606962">Recorded in CSV</text>
+
+      <rect x="0" y="256" width="414" height="114" rx="12" fill="#f0f3ef"/>
+      <circle cx="36" cy="313" r="9" fill="#315e4c"/>
+      <text x="62" y="325" font-size="35" font-weight="500">Success</text>
+
+      <rect x="0" y="392" width="414" height="114" rx="12" fill="#f7f4eb"/>
+      <circle cx="36" cy="449" r="9" fill="#9a7a34"/>
+      <text x="62" y="461" font-size="35" font-weight="500">Skipped</text>
+
+      <rect x="0" y="528" width="414" height="114" rx="12" fill="#f7efec"/>
+      <circle cx="36" cy="585" r="9" fill="#a4624f"/>
+      <text x="62" y="597" font-size="35" font-weight="500">Browser-step error</text>
+    </g>
+    <text x="800" y="884" text-anchor="middle" font-size="30" fill="#606962">Researched decisions in. Applied mappings and follow-up records out.</text>
+  </g>
+</svg>

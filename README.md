@@ -2,7 +2,7 @@
 
 Live website: https://kuvelet.github.io/portfolio/
 
-A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, Catalog Impact Reporting, Multi-Site Product & Price Scraping, and the nine existing projects. No framework, dependency installation, or build command is required.
+A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, QDB Mapping Automation, Catalog Impact Reporting, Multi-Site Product & Price Scraping, and the nine existing projects. No framework, dependency installation, or build command is required.
 
 ## Add a project
 
@@ -27,7 +27,9 @@ Separate objects with commas; don't add a trailing comma after the last object. 
 
 Adding a repository to GitHub does not automatically add it to this website: the entry in `projects.json` controls what appears here.
 
-The QDB cover loops the actual app and email-report screenshots with the same plain video presentation as Parts Inquiry. A still image is shown for reduced-motion preferences; a GIF version is also available in `images/qdb-preview.gif`.
+The Catalog Impact Reporting cover loops the actual app and email-report screenshots with the same plain video presentation as Parts Inquiry. A still image is shown for reduced-motion preferences; a GIF version is also available in `images/qdb-preview.gif`.
+
+The QDB Mapping Automation cover is an illustrative SVG of the researched-input, mapping, and outcome-recording workflow. It contains no company data and does not depict an application screenshot. Both cards use the gallery’s shared dimensions, borders, and hover styling.
 
 ## Edit the website
 

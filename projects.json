@@ -43,6 +43,15 @@
     "url": "https://github.com/Kuvelet/ACES-Differential-Automation"
   },
   {
+    "title": "QDB Mapping Automation",
+    "category": "Web automation and data quality",
+    "description": "Applies expert-researched QDB mappings in PIM from prepared Excel lists, with separate handling for zero, one, or two parameters and a record of each row’s processing outcome.",
+    "tags": ["Python", "Selenium", "pandas"],
+    "image": "images/qdb-mapping-automation.svg",
+    "imageAlt": "Workflow illustration showing SME-prepared Excel mapping lists, Python and Selenium applying QDB selections in PIM, and recorded row outcomes. This is a diagram, not an application screenshot.",
+    "url": "https://github.com/Kuvelet/QDB-Mapping-Automation"
+  },
+  {
     "title": "Catalog Impact Reporting",
     "category": "Catalog automation and analysis",
     "description": "Connects QDB mapping progress with vehicle application data to show what is mapped, what still needs attention, and where the remaining work could have the greatest impact. Automates collection, SQL analysis, Excel reporting, and email review.",
