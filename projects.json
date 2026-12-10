@@ -47,8 +47,8 @@
     "category": "Web automation and data quality",
     "description": "Applies expert-researched QDB mappings in PIM from prepared Excel lists, with separate handling for zero, one, or two parameters and a record of each row’s processing outcome.",
     "tags": ["Python", "Selenium", "pandas"],
-    "image": "images/qdb-mapping-automation.svg",
-    "imageAlt": "Workflow illustration showing SME-prepared Excel mapping lists, Python and Selenium applying QDB selections in PIM, and recorded row outcomes. This is a diagram, not an application screenshot.",
+    "image": "images/qdb-mapping-source.jpg",
+    "imageAlt": "Actual GitHub source view of singleparameterauto.py, showing the Save action, loading wait, and per-row mapping outcome logging. This shows code, not a live mapping run.",
     "url": "https://github.com/Kuvelet/QDB-Mapping-Automation"
   },
   {

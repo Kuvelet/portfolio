@@ -29,7 +29,7 @@ Adding a repository to GitHub does not automatically add it to this website: the
 
 The Catalog Impact Reporting cover loops the actual app and email-report screenshots with the same plain video presentation as Parts Inquiry. A still image is shown for reduced-motion preferences; a GIF version is also available in `images/qdb-preview.gif`.
 
-The QDB Mapping Automation cover is an illustrative SVG of the researched-input, mapping, and outcome-recording workflow. It contains no company data and does not depict an application screenshot. Both cards use the gallery’s shared dimensions, borders, and hover styling.
+The QDB Mapping Automation cover, `images/qdb-mapping-source.jpg`, is a screenshot of the actual published `singleparameterauto.py` source in GitHub. It shows the Save action, loading wait, and per-row outcome logging; no mapping script was run to capture it. The full screenshot fits inside the gallery’s shared dimensions, borders, and hover styling. The earlier workflow SVG is retained as an unused asset.
 
 The scraping cover, `images/scraping-workspace.jpg`, shows the actual JupyterLab interface with RockAuto source and saved results from the December 10, 2026 small-batch test. That test returned 12 listings. RockAuto represents one of the five scraper projects; no new scraping was performed to capture the cover, and the interface is not a synthetic mockup.
 

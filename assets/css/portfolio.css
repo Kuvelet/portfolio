@@ -31,6 +31,8 @@ main{min-width:0;padding:44px clamp(28px,4.1vw,76px) 28px}
 /* Paint the same outline above images and videos, including during hover zoom. */
 .project-image-wrap::after{content:"";position:absolute;inset:0;border:2px solid #cdd2cc;border-radius:inherit;pointer-events:none;z-index:2}
 .project-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+/* Preserve the complete source screenshot within the shared cover dimensions. */
+.project-image[src*="qdb-mapping-source.jpg"]{object-fit:contain;background:#0d1117}
 .project-link:hover .project-image,.project-link:hover .project-video{transform:scale(1.035)}
 .project-image-wrap--video .project-image{object-fit:contain}
 /* Mask subpixel video-edge seams without changing the app's scale or layout. */
