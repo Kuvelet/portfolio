@@ -1,10 +1,44 @@
-/* Case-study additions; typography, palette and page shell reuse az-nya.css. */
-.intro{padding-bottom:38px}.intro h1{max-width:900px}.intro .intro-story{max-width:875px}
-.case-section{margin:0 0 64px;scroll-margin-top:28px}.section-heading{border-top:1px solid var(--line);padding-top:26px;margin-bottom:24px}.section-heading h2{font-size:28px;font-weight:550;letter-spacing:-.7px;line-height:1.25;margin:0 0 12px}.section-heading p{max-width:850px;color:var(--muted);font-size:15px;line-height:1.8;margin:0}.section-heading .eyebrow{font-size:10px;margin-bottom:12px}
-.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;list-style:none;margin:0;padding:0}.workflow li{position:relative;padding:21px 18px;background:var(--soft);border:1px solid var(--line);border-radius:5px}.workflow li:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:36px;color:var(--accent);font-size:20px}.workflow .flow-number{display:block;color:var(--accent);font-size:11px;margin-bottom:15px;font-variant-numeric:tabular-nums}.workflow h3{font-size:17px;line-height:1.35;font-weight:550;letter-spacing:-.25px;margin:0 0 9px}.workflow p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}.figure-note{font-size:12px;line-height:1.8;color:var(--muted);margin:17px 0 0}
-.scraper-list{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}.scraper{display:grid;grid-template-columns:210px minmax(0,1fr) 145px;gap:30px;padding:25px 0;border-bottom:1px solid var(--line);align-items:start}.scraper h3{font-size:20px;letter-spacing:-.4px;font-weight:550;line-height:1.35;margin:0 0 7px}.scraper .method{font-size:11px;color:var(--accent);line-height:1.65;margin:0}.scraper .description{font-size:14px;line-height:1.8;color:var(--muted);margin:0}.repo-link{color:var(--accent);font-size:12px;font-weight:500;text-decoration:none;justify-self:end;margin-top:5px;line-height:1.65}.repo-link:hover{text-decoration:underline}.repo-link span{margin-left:5px}
-.example-intro{font-size:15px;line-height:1.8;color:var(--muted);max-width:850px;margin:0 0 20px}.price-example{margin:0}.price-example .table-scroll{overflow-x:auto}.price-example table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.6}.price-example caption{text-align:left;font-size:12px;color:var(--muted);margin:0 0 12px}.price-example th,.price-example td{padding:16px 18px;border-bottom:1px solid var(--line)}.price-example th{background:var(--soft);font-size:12px;font-weight:600}.price-example td:last-child{color:var(--accent);font-weight:600}.price-example figcaption{font-size:12px;display:block;max-width:880px}.interpretation{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.interpretation h3{font-size:18px;font-weight:550;letter-spacing:-.3px;line-height:1.4;margin:0 0 9px}.interpretation p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
-.technology-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.75}.technology-table th,.technology-table td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}.technology-table th{font-size:12px;background:var(--soft);font-weight:600}.technology-table td:first-child{width:30%;font-weight:500}.technology-table td:last-child{color:var(--muted)}
-.validation{margin-bottom:56px}.validation-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:26px 0}.validation-grid h3{font-size:15px;font-weight:550;margin:0 0 11px}.validation-grid strong{display:block;font-size:37px;font-weight:500;letter-spacing:-1px;color:var(--accent);line-height:1.2;margin-bottom:8px}.validation-grid p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.validation-grid a{font-size:12px;display:inline-block;color:var(--accent);margin-top:11px}.validation-note+.validation-note{margin-top:12px}.project-story{margin-bottom:56px}.next-link{padding-top:28px;border-top:1px solid var(--line)}
-@media(max-width:900px){.scraper{grid-template-columns:175px minmax(0,1fr);gap:18px 24px}.repo-link{grid-column:2;justify-self:start;margin-top:-7px}.workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.workflow li:not(:last-child)::after{content:none}.workflow li{padding:20px}.workflow p{font-size:13px}.section-heading h2{font-size:26px}}
-@media(max-width:640px){.intro{padding-bottom:30px}.case-section{margin-bottom:44px}.section-heading{padding-top:23px;margin-bottom:20px}.section-heading h2{font-size:25px}.section-heading p{font-size:14px}.workflow{grid-template-columns:1fr;gap:12px}.workflow li{padding:18px 20px}.workflow .flow-number{float:left;width:27px;margin:2px 10px 0 0}.workflow h3,.workflow p{margin-left:37px}.workflow h3{font-size:17px}.workflow p{font-size:13px}.scraper{grid-template-columns:1fr;gap:13px;padding:22px 0}.scraper h3{font-size:21px}.scraper .method{font-size:11px}.scraper .description{font-size:14px}.repo-link{grid-column:1;margin-top:0;justify-self:start;font-size:12px}.example-intro{font-size:14px}.price-example table{font-size:12px}.price-example th,.price-example td{padding:12px 9px}.price-example th{font-size:11px}.price-example figcaption{font-size:11px;line-height:1.8}.interpretation{grid-template-columns:1fr;gap:24px}.interpretation h3{font-size:18px}.interpretation p{font-size:13px}.technology-table{font-size:12px}.technology-table th,.technology-table td{padding:12px 10px}.technology-table td:first-child{width:36%}.technology-table th{font-size:11px}.validation{margin-bottom:44px}.validation-grid{grid-template-columns:1fr;gap:27px;margin:24px 0}.validation-grid strong{font-size:34px}.validation-grid p{font-size:12px}.validation-grid a{font-size:11px}.project-story{margin-bottom:44px}.next-link{padding-top:24px}}
+/* Project reference layout; shared typography and navigation come from az-nya.css. */
+.page{max-width:1080px}
+.intro{padding:38px 0 32px}
+.intro h1{max-width:900px;font-size:clamp(28px,3.3vw,38px);font-weight:600;letter-spacing:-1px;line-height:1.2;margin-bottom:16px}
+.summary{max-width:840px;font-size:16px;line-height:1.75;color:var(--muted);margin:0}
+.tags{margin-top:18px}
+.project-section{border-top:1px solid var(--line);padding-top:24px;margin-bottom:34px;scroll-margin-top:24px}
+.project-section h2{font-size:21px;font-weight:600;letter-spacing:-.3px;line-height:1.4;margin:0 0 17px}
+.project-section>p{font-size:14px;line-height:1.8;color:var(--muted);max-width:850px;margin:0 0 18px}
+.project-section>p:last-child{margin-bottom:0}
+.project-section>h3{font-size:16px;font-weight:600;line-height:1.5;margin:23px 0 8px}
+.project-section a{color:var(--accent)}
+.scraper{display:grid;grid-template-columns:180px minmax(0,1fr) 70px;gap:25px;align-items:start;padding:19px 0;border-bottom:1px solid var(--line)}
+.scraper:first-child{padding-top:0}
+.scraper:last-child{border-bottom:0;padding-bottom:0}
+.scraper h3{font-size:15px;font-weight:600;line-height:1.6;margin:0}
+.scraper p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+.scraper a{font-size:12px;line-height:1.8;justify-self:end;margin-top:3px;white-space:nowrap}
+.technology-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.7;margin:20px 0 22px}
+.technology-table th,.technology-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.technology-table thead th{background:var(--soft);font-size:12px;font-weight:600}
+.technology-table tbody th{width:30%;font-weight:500}
+.technology-table td{color:var(--muted)}
+.app-figure{max-width:760px}
+figcaption{font-size:11px;line-height:1.7;gap:16px}
+@media(max-width:760px){
+  .scraper{grid-template-columns:160px minmax(0,1fr);gap:10px 20px}
+  .scraper a{grid-column:2;justify-self:start;margin:0}
+}
+@media(max-width:640px){
+  .intro{padding:29px 0 27px}
+  .intro h1{font-size:29px;letter-spacing:-.7px}
+  .summary{font-size:14px}
+  .project-section{padding-top:21px;margin-bottom:29px}
+  .project-section h2{font-size:20px}
+  .project-section>p{font-size:13px}
+  .scraper{grid-template-columns:1fr;gap:8px;padding:17px 0}
+  .scraper h3{font-size:15px}
+  .scraper p{font-size:13px}
+  .scraper a{grid-column:1}
+  .technology-table{font-size:12px}
+  .technology-table th,.technology-table td{padding:10px 8px;overflow-wrap:anywhere}
+  .technology-table tbody th{width:35%}
+}
