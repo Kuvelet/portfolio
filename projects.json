@@ -67,8 +67,8 @@
     "category": "Web automation and data collection",
     "description": "Five Python scrapers turn retailer listings into structured product and price observations, with site-specific handling for identifiers, store context, clearance prices, and incremental saving.",
     "tags": ["Python", "Playwright", "Data collection"],
-    "image": "images/product-pricing-cover.svg",
-    "imageAlt": "Illustrated workflow connecting five retailer scrapers to separate CSV observations; this is a diagram, not an application screenshot.",
+    "image": "images/scraping-workspace.jpg?v=real-workspace-20261210",
+    "imageAlt": "Actual JupyterLab view of the RockAuto scraper source and saved small-batch results, representing one of the five scrapers. The results are from an earlier run, not a new scrape.",
     "url": "https://kuvelet.github.io/portfolio/scraping/",
     "action": "Explore the project"
   },

@@ -31,11 +31,13 @@ The Catalog Impact Reporting cover loops the actual app and email-report screens
 
 The QDB Mapping Automation cover is an illustrative SVG of the researched-input, mapping, and outcome-recording workflow. It contains no company data and does not depict an application screenshot. Both cards use the gallery’s shared dimensions, borders, and hover styling.
 
+The scraping cover, `images/scraping-workspace.jpg`, shows the actual JupyterLab interface with RockAuto source and saved results from the December 10, 2026 small-batch test. That test returned 12 listings. RockAuto represents one of the five scraper projects; no new scraping was performed to capture the cover, and the interface is not a synthetic mockup.
+
 ## Edit the website
 
 - `index.html`: profile, introduction, and contact links.
 - `az-nya/index.html` and `assets/css/az-nya.css`: AZ NYA app case study with real UI screenshots and fictional sample data.
-- `scraping/index.html` and `assets/css/scraping.css`: five independent retailer scrapers presented through one case study, with an illustrative workflow and fictional price example. `images/product-pricing-cover.svg` is a diagram, not a screenshot.
+- `scraping/index.html` and `assets/css/scraping.css`: five independent retailer scrapers presented through one case study, with an illustrative workflow and fictional price example. The gallery cover uses the real JupyterLab screenshot described above; the earlier `images/product-pricing-cover.svg` diagram is retained as an unused asset.
 - `projects.json`: project titles, descriptions, tags, images, links, and display order.
 - `assets/css/portfolio.css`: visual design and responsive layouts.
 - `assets/js/portfolio.js`: project gallery rendering and error handling.
