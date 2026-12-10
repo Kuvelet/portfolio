@@ -54,7 +54,7 @@
     "url": "https://github.com/Kuvelet/QDB-Mapping-Impact-Reporting"
   },
   {
-    "title": "Multi-Site Product Pricing Collection",
+    "title": "Multi-Site Product & Price Scraping",
     "category": "Web automation and data collection",
     "description": "Five Python scrapers turn retailer listings into structured product and price observations, with site-specific handling for identifiers, store context, clearance prices, and incremental saving.",
     "tags": ["Python", "Playwright", "Data collection"],
