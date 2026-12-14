@@ -9,7 +9,7 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=aces-xml-20261214', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=catalog-import-20261214', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
@@ -33,7 +33,8 @@ async function renderProjects() {
       imageWrap.className = 'project-image-wrap';
       const image = document.createElement('img');
       image.className = 'project-image';
-      image.src = project.image;
+      const usePoster = project.previewNote && project.poster && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      image.src = usePoster ? project.poster : project.image;
       image.alt = project.imageAlt || '';
       image.width = 800;
       image.height = 500;
@@ -82,7 +83,13 @@ async function renderProjects() {
       tags.setAttribute('aria-label', 'Technologies');
       project.tags.forEach(tag => tags.append(textElement('li', '', tag)));
       bottom.append(tags, textElement('span', 'project-action', project.action || ((project.demoUrl || project.walkthroughUrl) ? 'View code ↗' : 'View project')));
-      link.append(imageWrap, meta, heading, textElement('p', 'project-description', project.description), bottom);
+      const description = textElement('p', 'project-description', project.description);
+      if (project.previewNote) {
+        description.id = `project-description-${number}`;
+        description.append(document.createElement('br'), textElement('span', 'project-demo-hint', project.previewNote));
+        link.setAttribute('aria-describedby', description.id);
+      }
+      link.append(imageWrap, meta, heading, description, bottom);
       article.append(link);
       if (project.demoUrl) {
         const actions = textElement('div', 'project-demo-row', '');

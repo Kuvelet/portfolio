@@ -33,6 +33,17 @@
     "action": "Explore the app"
   },
   {
+    "title": "Parts Catalog Import Automation",
+    "category": "Desktop applications and workflow automation",
+    "description": "A Windows application that imports changed parts catalog files, verifies each result against the submitted file, and emails a summary showing which updates need review.",
+    "tags": ["Python", "C# / .NET", "Playwright"],
+    "image": "images/catalog-import.gif?v=1",
+    "poster": "images/catalog-import.png?v=1",
+    "previewNote": "Simulated processing based on a recorded run.",
+    "imageAlt": "Offline replay in the actual desktop app. Two files finish cleanly and a third is flagged for review. Processing is simulated from an anonymized run log with waiting shortened.",
+    "url": "https://github.com/Kuvelet/Parts-Catalog-Import-Automation"
+  },
+  {
     "title": "ACES Differential Automation",
     "category": "Web automation and data engineering",
     "description": "Combines web automation and data engineering to submit ACES catalog comparisons through PIM, collect completed reports, and deliver analysis-ready data in SQL Server.",
