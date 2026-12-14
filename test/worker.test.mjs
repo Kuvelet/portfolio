@@ -45,7 +45,7 @@ function mockNetwork(t, model) {
 }
 
 test('only public site data and bounded turns reach OpenAI, and only known links come back', async t => {
-  const title = 'Parts Catalog Import Automation';
+  const title = 'Catalog Update Management System';
   const history = [{ question: 'Can I see a project?', answer: 'Here is one.' }];
   let upstream;
   mockNetwork(t, options => {

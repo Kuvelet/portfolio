@@ -33,7 +33,7 @@
     "action": "Explore the app"
   },
   {
-    "title": "Parts Catalog Import Automation",
+    "title": "Catalog Update Management System",
     "category": "Desktop applications and workflow automation",
     "description": "A Windows application that imports changed parts catalog files, verifies each result against the submitted file, and emails a summary showing which updates need review.",
     "tags": ["Python", "C# / .NET", "Playwright"],
@@ -41,7 +41,7 @@
     "poster": "images/catalog-import.png?v=1",
     "previewNote": "Simulated processing based on a recorded run.",
     "imageAlt": "Offline replay in the actual desktop app. Two files finish cleanly and a third is flagged for review. Processing is simulated from an anonymized run log with waiting shortened.",
-    "url": "https://github.com/Kuvelet/Parts-Catalog-Import-Automation"
+    "url": "https://github.com/Kuvelet/Catalog-Update-Management-System"
   },
   {
     "title": "ACES Differential Automation",

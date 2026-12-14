@@ -52,7 +52,7 @@ test('all gallery titles resolve to their own source, including a new project wi
 test('project discovery uses technologies, aliases and case study content', () => {
   for (const [question, title] of [
     ['How does SMP Intelligence work?', 'Catalog AI Agent'],
-    ['How does Delta Daily Import work?', 'Parts Catalog Import Automation'],
+    ['How does Delta Daily Import work?', 'Catalog Update Management System'],
     ['Where does Can use Power BI?', 'Unified Business Reporting'],
     ['Which .NET projects has he built?', 'Catalog AI Agent'],
     ['What about ARIMA?', 'SKU Demand Forecasting'],

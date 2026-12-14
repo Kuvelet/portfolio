@@ -4,7 +4,7 @@ function normalize(text = '') {
     .replace(/c#|c sharp/g, 'csharp').replace(/\.net/g, 'dotnet')
     .replace(/power\s*bi\b/g, 'powerbi').replace(/sql server/g, 'sql')
     .replace(/smp intelligence/g, 'catalog ai agent').replace(/az nya/g, 'parts inquiry app')
-    .replace(/sistertwin/g, 'gap detection').replace(/delta daily import/g, 'parts catalog import automation')
+    .replace(/sistertwin/g, 'gap detection').replace(/delta daily import/g, 'catalog update management system')
     .replace(/\bbi\b/g, 'powerbi')
     .replace(/\bautomat\w*/g, 'automation').replace(/\bforecast\w*/g, 'forecast')
     .replace(/\bscrap(?:e|ers?|ing)\b/g, 'scraping').replace(/\breports?\b/g, 'reporting')
