@@ -2,6 +2,12 @@
   "name": "kuvelet-portfolio-chat",
   "main": "server/worker.mjs",
   "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    { "binding": "PORTFOLIO_DB", "database_name": "kuvelet-portfolio-knowledge" }
+  ],
   "vars": { "OPENAI_MODEL": "gpt-5.4-mini" },
   "ratelimits": [
     { "name": "VISITOR_LIMIT", "namespace_id": "24701", "simple": { "limit": 8, "period": 60 } },

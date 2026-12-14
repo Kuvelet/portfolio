@@ -8,20 +8,19 @@ A static portfolio hosted on GitHub Pages. The profile and introduction lead int
 
 The default assistant runs in the visitor’s browser. It matches English questions to the profile, project titles, descriptions, tools and public case studies. It can use the previous answer to handle follow-ups like “What tools does it use?” It links to the projects it found and offers a direct email link. Chat messages stay in page memory until the visitor clears the chat or reloads the page.
 
-The assistant reads the current profile and `projects.json`. Adding a project makes it searchable without training a model. For richer answers, edit [project-details.json](assets/data/project-details.json). The keys are exact project titles. These short summaries come from the [app case study](az-nya/), [scraping overview](scraping/), [walkthrough](walkthrough/) and linked public project READMEs. Update them when the underlying results change. Keep confidential information out of every file in this public repository.
+The assistant reads the current profile and `projects.json`. Adding a project makes it searchable without training a model. For richer answers, optionally add a `details` string to the same project entry. Describe the problem, your contribution and the observed outcome in two or three sentences. This field is public. It takes precedence over the title-based summaries in [project-details.json](assets/data/project-details.json). Those summaries come from the [app case study](az-nya/), [scraping overview](scraping/), [walkthrough](walkthrough/) and linked public project READMEs.
 
 For a local preview, run `node server/preview.mjs` with Node 22.12+ and open [the preview](http://127.0.0.1:8080/). Leave `OPENAI_API_KEY` unset for local answers. Run `node --test` to check the search and the optional API with simulated responses.
 
-### Optional OpenAI answers
+### First-person AI answers and automatic project updates
 
-GitHub Pages serves static files. A separate Cloudflare Worker can call the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) with the public profile and projects as context. No model training or file uploads are needed. Leave `data-endpoint=""` in `index.html` for browser-only answers.
+[Set up the chat in Cloudflare](CHAT-SETUP.md) to enable first-person answers with the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart). GitHub Pages stays in place. The chat labels AI replies and switches to labeled browser search if the service is offline or reaches its limit. Leave `data-endpoint=""` in `index.html` for browser-only answers.
 
-1. To try the AI locally, set `OPENAI_API_KEY` in the environment of the preview process and restart it. Use a dedicated API project with billing enabled. Keep the key out of the repository, page source and browser.
-2. For public use, review [Cloudflare’s rate limits](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) and set up API usage monitoring. The defaults are 8 requests per visitor IP and 30 total per minute per Cloudflare location. These limits are approximate. A public endpoint can incur charges even with origin checks.
-3. With the Cloudflare CLI authenticated, run `npx wrangler deploy` from the repository root. Then run `npx wrangler secret put OPENAI_API_KEY` and enter the key at its private prompt. See [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
-4. Set the chat section’s `data-endpoint` to the deployed HTTPS Worker URL with `/chat` appended. Publish that one change to Pages. Clear the attribute to switch back to local answers. To stop API traffic entirely, also disable the Worker or remove its secret.
+The Worker reads the published bio, [professional background](assets/data/profile.json), gallery and curated details with a ten-minute cache setting. When configured, its scheduled job checks the gallery every ten minutes. Each run handles one linked public Kuvelet repository, prioritizing new entries. The job rechecks existing repositories after 24 hours and skips AI summarization if the default branch commit is unchanged. A link to a case study can include a separate optional `repositoryUrl` for this purpose. Repositories that are not in the gallery are excluded.
 
-When enabled, the Worker fetches the published site with a ten-minute cache setting. It sends the question, up to three recent exchanges and public portfolio facts to OpenAI with `store: false`. The Worker does not log message text. See [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) for service retention details. On a timeout or error, the visitor sees a local answer and a notice. Project links always come from the gallery.
+The job checks public visibility, reads up to five files (18,000 characters total) and sends filtered excerpts to OpenAI. It never executes repository code. A D1 database stores the generated summary, source paths, revision and refresh timestamps. It also stores two daily counters. Unavailable repositories lose their automatic notes when detected. Transient failures retry after two hours and cached notes expire after 48 hours. Removing a gallery entry excludes it from new answers when the gallery cache refreshes. Curated notes are maintained separately.
+
+The Worker sends the question, up to three recent exchanges, public portfolio facts and up to four relevant repository summaries to OpenAI with `store: false`. It does not save chat transcripts. See [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) for provider retention details. Project links come from the gallery. To test AI locally, set `OPENAI_API_KEY` in the preview process environment. Local preview uses the gallery and manual notes, without scheduled imports or the deployed daily counters.
 
 ## Add a project
 
@@ -63,6 +62,6 @@ The scraping cover, `images/scraping-workspace.jpg`, shows the actual JupyterLab
 - `assets/css/portfolio.css`: visual design and responsive layouts.
 - `assets/js/portfolio.js`: project gallery rendering and error handling.
 
-To preview locally, run `python -m http.server 8080` in the repository and open http://localhost:8080/. Use an HTTP server rather than opening the HTML file directly, so the browser can load `projects.json`.
+Use the loopback preview above to serve the public files and load `projects.json` locally.
 
 Older site designs remain in Git history. Original Strata template assets and license files are retained; the current page uses its own layout and styles.

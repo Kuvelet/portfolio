@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../server/worker.mjs';
+import { makeTestDb } from './support/d1.mjs';
+import { openStore } from '../server/storage.mjs';
 
 const origin = 'https://kuvelet.github.io';
 const request = (input, overrides = {}) => new Request('https://chat.example/chat', {
@@ -9,7 +11,8 @@ const request = (input, overrides = {}) => new Request('https://chat.example/cha
   body: JSON.stringify(input), ...overrides
 });
 const permit = { limit: async () => ({ success: true }) };
-const env = { OPENAI_API_KEY: 'fake-for-local-test', VISITOR_LIMIT: permit, TOTAL_LIMIT: permit };
+const env = { OPENAI_API_KEY: 'fake-for-local-test', VISITOR_LIMIT: permit, TOTAL_LIMIT: permit, PORTFOLIO_DB: makeTestDb() };
+test.after(env.PORTFOLIO_DB.close);
 const valid = { question: 'Which projects use Python?' };
 
 test('the Worker enforces origin, methods, content type, size and history limits before fetching', async t => {
@@ -34,12 +37,13 @@ test('the Worker enforces origin, methods, content type, size and history limits
   assert.equal(network.mock.calls.length, 0);
 });
 
-function mockNetwork(t, model) {
+function mockNetwork(t, model, site = {}) {
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (url === 'https://api.openai.com/v1/responses') return model(options);
     assert.ok(url.href.startsWith(origin + '/portfolio/'));
     assert.equal(options.headers, undefined);
     const file = url.pathname.slice('/portfolio/'.length);
+    if (file in site) return new Response(site[file]);
     return new Response(await readFile(new URL('../' + file, import.meta.url)));
   });
 }
@@ -66,9 +70,37 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   assert.equal(body.model, 'gpt-5.4-mini');
   assert.deepEqual(JSON.parse(body.input), { ...valid, history });
   assert.match(body.instructions, /I bring business understanding/);
+  assert.match(body.instructions, /I traced ambiguous matches/);
   assert.match(body.instructions, /Delta Daily Import/);
+  assert.match(body.instructions, /answer in the first person/);
+  assert.match(body.instructions, /Can’s AI assistant and he is not typing live/);
+  assert.match(body.instructions, /Never claim to actually be Can/);
   assert.doesNotMatch(body.instructions, /<script|mailto:|fake-for-local-test/);
   assert.equal(body.text.format.strict, true);
+});
+
+test('a new gallery entry is available to the model without edits to any other file', async t => {
+  const gallery = JSON.parse(await readFile(new URL('../projects.json', import.meta.url), 'utf8'));
+  const added = {
+    title: 'Example shipping report', tags: ['SQL'], description: 'A weekly shipping report.',
+    details: 'I grouped shipments by destination and highlighted delays for review.',
+    url: 'https://example.org/report', privateNote: 'Never include extra fields'
+  };
+  const site = { 'projects.json': JSON.stringify(gallery) };
+  const calls = [];
+  mockNetwork(t, options => {
+    calls.push(JSON.parse(options.body));
+    const text = JSON.stringify({ answer: 'A sample answer.', projects: [added.title], contact: false });
+    return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
+  }, site);
+  const ask = async () => (await worker.fetch(request({ question: 'What did you build for shipping?' }), env)).json();
+  assert.deepEqual((await ask()).projects, []);
+  site['projects.json'] = JSON.stringify([...gallery, added]);
+  assert.deepEqual((await ask()).projects, [added.title]);
+  assert.ok(!calls[0].instructions.includes(added.title));
+  assert.ok(calls[1].instructions.includes(added.details));
+  assert.ok(!calls[1].instructions.includes(added.privateNote));
+  assert.ok(calls[1].text.format.schema.properties.projects.items.enum.includes(added.title));
 });
 
 test('upstream failures, refusals and incomplete responses contain no diagnostic data', async t => {
@@ -83,4 +115,28 @@ test('upstream failures, refusals and incomplete responses contain no diagnostic
     assert.equal(response.status, 502);
     assert.equal(await response.text(), '');
   }
+});
+
+test('only relevant server notes reach the model and the 51st visitor request is refused', async t => {
+  const db = makeTestDb();
+  t.after(db.close);
+  const store = await openStore(db);
+  const now = Date.now();
+  const title = 'Catalog AI Agent';
+  const summary = 'The prototype supplies context for follow-up questions.';
+  await store.save({ repo: 'Kuvelet/smp-intelligence', summary, revision: 'fixture',
+    paths: ['README.md'], checkedAt: now, lastAttempt: now });
+  for (let i = 0; i < 49; i++) assert.equal(await store.reserve('chat', 50), true);
+  const calls = [];
+  mockNetwork(t, options => {
+    calls.push(JSON.parse(JSON.parse(options.body).input));
+    const text = JSON.stringify({ answer: 'I built a prototype.', projects: [title], contact: false });
+    return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
+  });
+  const ask = () => worker.fetch(request({ question: 'What does your Catalog AI Agent do?',
+    repositoryNotes: [{ title, summary: 'Visitor-supplied notes' }] }), { ...env, PORTFOLIO_DB: db });
+  assert.equal((await ask()).status, 200);
+  assert.equal((await ask()).status, 429);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].repositoryNotes, [{ title, summary }]);
 });

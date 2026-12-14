@@ -11,9 +11,10 @@ const endpoint = chat.dataset.endpoint;
 const email = document.querySelector('.social-links a[href^="mailto:"]').href;
 chat.querySelector('.talk-intro a').href = email;
 if (endpoint) {
+  chat.querySelector('.talk-description').textContent = 'My AI assistant answers in my voice. To speak with me,';
   chat.querySelector('.talk-privacy').hidden = false;
   input.setAttribute('aria-describedby', 'talk-privacy');
-  toolbar.querySelector('span').textContent = 'AI portfolio assistant';
+  toolbar.querySelector('span').textContent = 'Can’s AI assistant';
 }
 chat.hidden = false;
 
@@ -36,11 +37,12 @@ async function loadKnowledge() {
       typeof p?.title === 'string' && p.title.trim() && typeof p.description === 'string' &&
       p.description.trim() && Array.isArray(p.tags) && p.tags.every(t => typeof t === 'string') &&
       typeof p.url === 'string' && p.url.startsWith('https://')
-    ).map(p => ({ ...p, details: notes?.[p.title] }))
+    ).map(p => ({ ...p, details: p.details || notes?.[p.title] }))
   };
 }
 
 let knowledge;
+let refreshAfter = 0;
 let pending;
 let lastReply;
 const history = [];
@@ -67,7 +69,7 @@ function element(tag, text, className) {
 // Use the site's own destinations. Neither visitor nor model text becomes HTML or a link target.
 function showAnswer(reply, projects, fallback) {
   const message = element('div', '', 'talk-answer');
-  if (fallback) message.append(element('small', 'AI is unavailable. This answer comes from the portfolio.'));
+  if (fallback) message.append(element('small', 'AI is unavailable. Here’s what portfolio search found.'));
   message.append(element('p', reply.answer));
   const sources = element('div', '', 'talk-sources');
   const addLink = (label, url) => {
@@ -122,10 +124,14 @@ async function ask(question) {
   form.scrollIntoView({ block: 'nearest' });
   try {
     const [data, result] = await Promise.all([
-      knowledge || loadKnowledge(), endpoint ? askAI(question, request.signal).catch(() => null) : null
+      knowledge && Date.now() < refreshAfter ? knowledge : loadKnowledge(),
+      endpoint ? askAI(question, request.signal).catch(() => null) : null
     ]);
     if (request.signal.aborted) return;
-    if (data.projects.length) knowledge = data;
+    if (data !== knowledge && data.projects.length) {
+      knowledge = data;
+      refreshAfter = Date.now() + 600000;
+    }
     if (!result && !data.projects.length) throw new Error('Project list unavailable');
     lastReply = result || answerLocally(question, data, lastReply);
     waiting.remove();
