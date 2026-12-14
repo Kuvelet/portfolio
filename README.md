@@ -2,7 +2,7 @@
 
 Live website: https://kuvelet.github.io/portfolio/
 
-A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, QDB Mapping Automation, Catalog Impact Reporting, Multi-Site Product & Price Scraping, and the nine existing projects. No framework, dependency installation, or build command is required.
+A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, Parts Catalog Export Automation, QDB Mapping Automation, Catalog Impact Reporting, Multi-Site Product & Price Scraping, and the nine existing projects. No framework, dependency installation, or build command is required.
 
 ## Add a project
 
@@ -26,6 +26,8 @@ A static portfolio hosted on GitHub Pages. The current design places the profile
 Separate objects with commas; don't add a trailing comma after the last object. Use two or three short tags. Landscape images near a 16:10 aspect ratio work best. Image paths are case-sensitive on GitHub Pages. Use a screenshot, diagram, or clearly illustrative image appropriate to the project.
 
 Adding a repository to GitHub does not automatically add it to this website: the entry in `projects.json` controls what appears here.
+
+The [Parts Catalog Export Automation](https://github.com/Kuvelet/ACES-XML-Export-Automation) cover replays selected rows and log lines from a saved run, followed by the project's email table rendered with those results. Identifiers are replaced, load dates are shown by year and pauses are shortened. Creating the cover did not submit any exports or send email.
 
 The Catalog Impact Reporting cover loops the actual app and email-report screenshots with the same plain video presentation as Parts Inquiry. A still image is shown for reduced-motion preferences; a GIF version is also available in `images/qdb-preview.gif`.
 

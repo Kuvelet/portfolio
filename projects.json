@@ -43,6 +43,17 @@
     "url": "https://github.com/Kuvelet/ACES-Differential-Automation"
   },
   {
+    "title": "Parts Catalog Export Automation",
+    "category": "Web automation and data engineering",
+    "description": "An automation system that finds parts catalog records last loaded before a chosen date, requests exports for each matching part type and brand, and emails a report highlighting requests that need attention.",
+    "tags": ["Python", "Playwright", "pandas"],
+    "image": "images/aces-export-preview.png?v=20261214",
+    "poster": "images/aces-export-preview.png?v=20261214",
+    "video": "images/aces-export-preview.mp4?v=20261214",
+    "imageAlt": "Replay of a saved run. From 690 records, 37 part and brand pairs produced 44 export requests. The browser confirmed 43 submissions, one after a retry. The report flags one failure. Identifiers are replaced and pauses shortened.",
+    "url": "https://github.com/Kuvelet/ACES-XML-Export-Automation"
+  },
+  {
     "title": "QDB Mapping Automation",
     "category": "Web automation and data quality",
     "description": "Applies expert-researched QDB mappings in PIM from prepared Excel lists, with separate handling for zero, one, or two parameters and a record of each row’s processing outcome.",
