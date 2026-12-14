@@ -73,6 +73,15 @@
     "action": "View project"
   },
   {
+    "title": "ACES XML Export Automation",
+    "category": "Web automation and data engineering",
+    "description": "An automation system that finds parts catalog records last loaded before a chosen date, requests exports for each matching part type and brand, and emails a report highlighting requests that need attention.",
+    "tags": ["Python", "Playwright", "pandas"],
+    "image": "images/aces-export-dialog.png",
+    "imageAlt": "Original screenshot from a run that timed out while waiting for a dropdown. The ACES export form is open with the Interchange SRP5 field focused. Contact details and catalog records are covered.",
+    "url": "https://github.com/Kuvelet/ACES-XML-Export-Automation"
+  },
+  {
     "title": "Automated Parts Catalog",
     "category": "Data engineering",
     "description": "Combines vehicle fitment and cross-reference data into a structured aftermarket catalog, with repeatable SQL workflows for Buyers Guide and Master Cross outputs.",
@@ -80,15 +89,6 @@
     "image": "images/ACES&PIES_Catalog_SQL.png",
     "imageAlt": "Illustration of ACES and PIES data feeding a SQL-backed parts catalog",
     "url": "https://github.com/Kuvelet/SQL_AutoParts_Catalog_Management"
-  },
-  {
-    "title": "Parts Catalog Export Automation",
-    "category": "Web automation and data engineering",
-    "description": "An automation system that finds parts catalog records last loaded before a chosen date, requests exports for each matching part type and brand, and emails a report highlighting requests that need attention.",
-    "tags": ["Python", "Playwright", "pandas"],
-    "image": "images/aces-export-dialog.png",
-    "imageAlt": "Original screenshot from a run that timed out while waiting for a dropdown. The ACES export form is open with the Interchange SRP5 field focused. Contact details and catalog records are covered.",
-    "url": "https://github.com/Kuvelet/ACES-XML-Export-Automation"
   },
   {
     "title": "Unified Business Reporting",
