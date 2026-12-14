@@ -2,7 +2,26 @@
 
 Live website: https://kuvelet.github.io/portfolio/
 
-A static portfolio hosted on GitHub Pages. The current design places the profile and introduction above the project gallery on both desktop and mobile. Catalog AI Agent leads the gallery, followed by Parts Catalog Gap Detection System, Parts Inquiry App, ACES Differential Automation, QDB Mapping Automation, Catalog Impact Reporting, Multi-Site Product & Price Scraping, ACES XML Export Automation, Automated Parts Catalog, and eight other projects. No framework, dependency installation, or build command is required.
+A static portfolio hosted on GitHub Pages. The profile and introduction lead into [Talk to me](https://kuvelet.github.io/portfolio/#talk) and the [project gallery](https://kuvelet.github.io/portfolio/#work). No framework, dependency installation, or build command is required.
+
+## Talk to me
+
+The default assistant runs in the visitor’s browser. It matches English questions to the profile, project titles, descriptions, tools and public case studies. It can use the previous answer to handle follow-ups like “What tools does it use?” It links to the projects it found and offers a direct email link. Chat messages stay in page memory until the visitor clears the chat or reloads the page.
+
+The assistant reads the current profile and `projects.json`. Adding a project makes it searchable without training a model. For richer answers, edit [project-details.json](assets/data/project-details.json). The keys are exact project titles. These short summaries come from the [app case study](az-nya/), [scraping overview](scraping/), [walkthrough](walkthrough/) and linked public project READMEs. Update them when the underlying results change. Keep confidential information out of every file in this public repository.
+
+For a local preview, run `node server/preview.mjs` with Node 22.12+ and open [the preview](http://127.0.0.1:8080/). Leave `OPENAI_API_KEY` unset for local answers. Run `node --test` to check the search and the optional API with simulated responses.
+
+### Optional OpenAI answers
+
+GitHub Pages serves static files. A separate Cloudflare Worker can call the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) with the public profile and projects as context. No model training or file uploads are needed. Leave `data-endpoint=""` in `index.html` for browser-only answers.
+
+1. To try the AI locally, set `OPENAI_API_KEY` in the environment of the preview process and restart it. Use a dedicated API project with billing enabled. Keep the key out of the repository, page source and browser.
+2. For public use, review [Cloudflare’s rate limits](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) and set up API usage monitoring. The defaults are 8 requests per visitor IP and 30 total per minute per Cloudflare location. These limits are approximate. A public endpoint can incur charges even with origin checks.
+3. With the Cloudflare CLI authenticated, run `npx wrangler deploy` from the repository root. Then run `npx wrangler secret put OPENAI_API_KEY` and enter the key at its private prompt. See [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+4. Set the chat section’s `data-endpoint` to the deployed HTTPS Worker URL with `/chat` appended. Publish that one change to Pages. Clear the attribute to switch back to local answers. To stop API traffic entirely, also disable the Worker or remove its secret.
+
+When enabled, the Worker fetches the published site with a ten-minute cache setting. It sends the question, up to three recent exchanges and public portfolio facts to OpenAI with `store: false`. The Worker does not log message text. See [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) for service retention details. On a timeout or error, the visitor sees a local answer and a notice. Project links always come from the gallery.
 
 ## Add a project
 

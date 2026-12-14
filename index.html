@@ -12,7 +12,9 @@
   <title>Can Kuvelet — Data, Automation & Applied AI</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23243e36'/%3E%3Ctext x='24' y='31' text-anchor='middle' font-family='Arial' font-size='23' fill='%23ffffff'%3ECK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=gallery-order-20261214">
+  <link rel="stylesheet" href="assets/css/chat.css">
   <script src="assets/js/portfolio.js?v=catalog-import-20261214" defer></script>
+  <script type="module" src="assets/js/chat.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -33,8 +35,51 @@
         <a href="mailto:cankuvelet@gmail.com">Email <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
-    <main id="work" tabindex="-1">
-      <div class="section-label"><h2>Portfolio / Selected work</h2><span class="project-count" aria-live="polite"></span></div>
+    <main>
+      <section class="talk" id="talk" aria-labelledby="talk-title" data-endpoint="" hidden>
+        <div class="talk-intro">
+          <h2 id="talk-title">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12a7 7 0 0 1-7 7H9l-6 3 1.5-5A8.5 8.5 0 1 1 19 12Z"/>
+              <path d="M19 9a7.5 7.5 0 0 1 5.2 12.2L25 25l-4.5-2.1a8.3 8.3 0 0 1-8.7-3.9"/>
+              <path d="M7.2 11h.1m3.2 0h.1m3.2 0h.1" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            Talk to me
+          </h2>
+          <p>Ask my portfolio assistant about my work or <a href="mailto:cankuvelet@gmail.com">email me directly <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="talk-body">
+          <div class="talk-toolbar" hidden>
+            <span>Portfolio assistant</span>
+            <button type="button" class="talk-clear">Clear chat</button>
+          </div>
+          <div class="talk-log" role="log" aria-label="Conversation" tabindex="0" hidden></div>
+          <form class="talk-form">
+            <textarea aria-label="Ask about Can’s work" placeholder="Ask about my projects or skills…" rows="1" maxlength="500" required></textarea>
+            <button type="submit" class="talk-send" aria-label="Send question" disabled>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20V4M5 11l7-7 7 7"/>
+              </svg>
+            </button>
+          </form>
+          <div class="talk-prompts" role="group" aria-label="Suggested questions">
+            <button type="button" data-question="How does the Catalog AI Agent work?">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 4 2.4 7.5L20 14l-7.6 2.5L10 24l-2.4-7.5L0 14l7.6-2.5Z" transform="translate(1 -1) scale(.94)"/><path d="M19 1v6m-3-3h6"/></svg>
+              <span><span class="talk-extra">Catalog </span>AI Agent</span>
+            </button>
+            <button type="button" data-question="What has Can automated?">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/><path d="M6 10v5a3 3 0 0 0 3 3h5"/></svg>
+              Automation
+            </button>
+            <button type="button" data-question="Which projects use Python?">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+              <span>Python<span class="talk-extra"> projects</span></span>
+            </button>
+          </div>
+          <p class="talk-privacy" id="talk-privacy" hidden>OpenAI processes your question and recent chat. Please leave out private information.</p>
+        </div>
+      </section>
+      <div class="section-label" id="work" tabindex="-1"><h2>Portfolio / Selected work</h2><span class="project-count" aria-live="polite"></span></div>
       <div class="work-heading">
         <p>A collection of my work in data, analytics, automation, and business operations.</p>
       </div>
