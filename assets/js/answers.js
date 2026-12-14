@@ -13,7 +13,7 @@ function normalize(text = '') {
 
 const list = new Intl.ListFormat('en');
 const reply = (answer, projects = []) => ({ answer, projects: projects.slice(0, 3).map(p => p.title) });
-const unknown = () => reply('I couldn’t find that in Can’s portfolio. Try asking about a project or skill.');
+const unknown = () => reply('I couldn’t find that in Can’s portfolio.');
 
 function describe(project) {
   // The gallery contains both noun phrases and verb-led descriptions.
@@ -35,7 +35,8 @@ function explain(project, tools, previous) {
 const commonWords = new Set(('can kuvelet he his him you your the an and to in of for with on is as or it from what which how ' +
   'use uses using used built work works project projects show me about more do does has that are there have any all ' +
   'many some tell get where who other by those this did was best examples when will help most important top ' +
-  'favorite featured latest portfolio describe list please like made give done').split(' '));
+  'favorite featured latest portfolio describe list please like made give done tools technologies tech stack skills ' +
+  'languages strengths frameworks expertise experience background profile yourself introduce explain').split(' '));
 
 function findProjects(terms, projects) {
   // Match whole words, giving titles and technology tags priority over descriptions.
@@ -54,13 +55,13 @@ export function answerLocally(question, knowledge, previous = null) {
   const { projects, name, bio, specialties } = knowledge;
   const tools = /\b(stack|tools|technologies|tech|languages|skills|frameworks|strengths)\b/.test(query);
   if (/^(hi|hello|hey|good (morning|afternoon|evening))( there| can)?$/.test(query)) {
-    return reply(`Hi! I’m ${name}’s portfolio guide. Want to explore one of his projects or see where he uses Python?`);
+    return reply(`Hi! I’m ${name}’s portfolio guide. What would you like to know?`);
   }
   if (/^(thanks|thank you|thanks a lot|thank you so much|that helps)$/.test(query)) {
     return reply('You’re welcome!');
   }
   if (/^(are you (an? )?(ai|bot|chatbot|human|can)|who are you|what can (i ask( you)?|you do)|how can you help|can you help|help)( me| here)?$/.test(query)) {
-    return reply(`I’m ${name}’s automated portfolio guide. This reply comes from a local search of his public work. I can explain a project or find examples by tool.`);
+    return reply(`I’m ${name}’s automated portfolio guide. I search his public profile and portfolio to answer questions about him.`);
   }
   if (previous?.projects.length && /^(is (the |its )?(source )?code available|where (is|can i find) (the |its )?(source )?code)$/.test(query)) {
     const project = projects.find(p => p.title === previous.projects[0]);
@@ -102,6 +103,8 @@ export function answerLocally(question, knowledge, previous = null) {
   }
 
   const terms = new Set(query.split(' ').filter(term => term.length > 1 && !commonWords.has(term)));
+  const profile = () => reply(`Here’s how ${name} describes his work. “${bio || specialties}”`);
+  if (/^where (do|should) i start$/.test(query)) return profile();
   const matches = findProjects(terms, projects);
   const examples = matches.slice(0, 3);
   if (matches.length === 1) return explain(matches[0], tools);
@@ -122,18 +125,14 @@ export function answerLocally(question, knowledge, previous = null) {
   }
   if (tools || /\b(expertise|specialize|specialties)\b/.test(query)) {
     const featured = ['Python', 'SQL Server', 'C# / .NET', 'Power BI', 'Excel', 'Playwright'].filter(t => allTags.includes(t));
-    const example = projects.length ? describe(projects[0]) : specialties;
-    return reply(`Can works with ${list.format(featured.length ? featured : allTags.slice(0, 6))}. ${example}`, projects);
+    return reply(allTags.length ? `Can works with ${list.format(featured.length ? featured : allTags.slice(0, 6))}.` : specialties);
   }
-  if (/^(profile|who is (can|he)|what (do you|does (can|he)) do|about can|can kuvelet)\b/.test(query)
-      || /\btell me about (can|yourself|him)\b/.test(query)
-      || /\b(background|experience|yourself|industry( does he work in)?)\b$/.test(query)) {
-    const intro = bio?.split(/(?<=\.)\s/)[0] || specialties;
-    const example = projects.length ? ' ' + describe(projects[0]) : '';
-    return reply(`Here’s how ${name} describes his work. “${intro}”${example}`, projects.slice(0, 1));
-  }
+  if (!/\b(projects?|examples?|built|made)\b/.test(query) &&
+      (/\b(profile|who is (can|he)|who (can|he) is|what (do you|does (can|he)) do|about (can|you|him)|yourself)\b/.test(query)
+        || /\b(background|experience|approach|industry( does he work in)?|can kuvelet|(his|your) work)$/.test(query)
+        || /\b(introduce|describe|explain)( me)? (can|him)\b/.test(query))) return profile();
   if ((!terms.size && /\b(projects?|work|portfolio|built|made)\b/.test(query)) ||
-      /\b(highlights|accomplishments|recommend (a |one |a good )?project|where (do|should) i start)\b/.test(query)) {
+      /\b(highlights|accomplishments|recommend (a |one |a good )?project)\b/.test(query)) {
     if (!projects.length) return unknown();
     return reply(`Can’s portfolio includes ${projects.length} projects. Here’s one place to start. ${describe(projects[0])}`, projects);
   }

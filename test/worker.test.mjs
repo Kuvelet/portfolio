@@ -105,6 +105,9 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   assert.match(body.instructions, /I traced ambiguous matches/);
   assert.match(body.instructions, /Delta Daily Import/);
   assert.match(body.instructions, /answer in the first person/);
+  assert.match(body.instructions, /let them choose the topic/);
+  assert.match(body.instructions, /start with who he is and how he works/);
+  assert.match(body.instructions, /Leave out project examples and return an empty projects array/);
   assert.match(body.instructions, /introduce yourself as Can’s AI portfolio assistant/);
   assert.doesNotMatch(body.instructions, /typing live|typing in real time/i);
   assert.match(body.instructions, /Never claim to actually be Can/);

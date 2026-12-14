@@ -1,4 +1,4 @@
-import { answerLocally } from './answers.js?v=portfolio-3';
+import { answerLocally } from './answers.js?v=portfolio-4';
 
 const chat = document.querySelector('.talk');
 const form = chat.querySelector('form');
@@ -20,6 +20,12 @@ if (endpoint) {
   });
 }
 chat.hidden = false;
+
+// Browsers match :focus-visible on textareas even after a click or tap.
+chat.addEventListener('pointerdown', () => chat.classList.add('pointer-focus'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Tab') chat.classList.remove('pointer-focus');
+});
 
 // Only load the chat's sources after a visitor asks. The gallery runs independently.
 async function loadKnowledge() {
