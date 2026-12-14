@@ -86,12 +86,13 @@ export async function readSources(repo, { fetcher = fetch, previousRevision } = 
     if (listing.truncated || listing.sha !== root || !Array.isArray(listing.tree)) throw failure();
 
     const paths = selectFiles(listing.tree);
-    const sources = await Promise.all(paths.map(async path => {
+    const files = await Promise.allSettled(paths.map(async path => {
       const file = path.split('/').map(encodeURIComponent).join('/');
       const url = 'https://raw.githubusercontent.com/' + repo + '/' + revision + '/' + file;
       return { path, text: excerpt(await read(fetcher, url, 96000)) };
     }));
-    const clean = sources.filter(source => source.text);
+    const clean = files.filter(file => file.status === 'fulfilled' && file.value.text).map(file => file.value);
+    if (!clean.length && files.some(file => file.status === 'rejected')) throw failure();
     if (!clean.length) throw failure(true);
     let remaining = 18000;
     for (const [index, source] of clean.entries()) {
@@ -103,5 +104,46 @@ export async function readSources(repo, { fetcher = fetch, previousRevision } = 
   } catch (error) {
     // Do not include upstream bodies, URLs or exception text in scheduled logs.
     throw failure(error?.unavailable === true);
+  }
+}
+
+// If the API is temporarily unavailable, the public repository page also
+// identifies the owner, visibility, default branch and commit. Fail closed
+// if GitHub changes that format. Only the README excerpt goes to the model.
+async function readPublicReadme(repo, { fetcher = fetch, previousRevision } = {}) {
+  const page = await read(fetcher, 'https://github.com/' + repo, 1000000);
+  const data = page.match(/<script type="application\/json" data-target="react-app\.embeddedData">([^<]+)<\/script>/);
+  if (!data) throw failure();
+  const { codeViewLayoutRoute, codeViewRepoRoute } = JSON.parse(data[1]).payload;
+  const info = codeViewLayoutRoute.repo;
+  if (info.public !== true || info.private !== false || info.isArchived !== false || info.disabled ||
+      (info.ownerLogin + '/' + info.name).toLowerCase() !== repo.toLowerCase()) throw failure(true);
+  const { refInfo, tree } = codeViewRepoRoute;
+  if (!info.defaultBranch || refInfo.name !== info.defaultBranch || !sha.test(refInfo.currentOid)) throw failure();
+  // Retain richer notes for this commit. Upgrade a README-only entry when
+  // the full API becomes available again.
+  const revision = 'readme:' + refInfo.currentOid;
+  if (previousRevision === revision || previousRevision === refInfo.currentOid) {
+    return { revision: previousRevision, sources: [] };
+  }
+  const file = tree.items.find(item => item.contentType === 'file' && /^readme(?:\.(md|rst|txt))?$/i.test(item.path));
+  if (!file) throw failure();
+  const url = 'https://raw.githubusercontent.com/' + repo + '/' + refInfo.currentOid + '/' + file.path;
+  const text = excerpt(await read(fetcher, url, 96000)).slice(0, 18000);
+  if (!text) throw failure(true);
+  return { revision, sources: [{ path: file.path, text }] };
+}
+
+export async function readProject(repo, options) {
+  try {
+    return await readSources(repo, options);
+  } catch (error) {
+    // A confirmed private, moved or unavailable repository stays excluded.
+    if (error.unavailable) throw error;
+    try {
+      return await readPublicReadme(repo, options);
+    } catch (fallback) {
+      throw failure(fallback?.unavailable === true);
+    }
   }
 }

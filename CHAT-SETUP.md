@@ -45,4 +45,6 @@ If the Worker address changes, update `data-endpoint` in [index.html](index.html
 
 Add a project to [projects.json](projects.json) as usual. Its gallery information becomes available after publication and cache refresh. The Worker checks for new public GitHub links every ten minutes, one repository per run. The initial 16 linked repositories can take about three hours to process. README, selected code, documentation and test changes are checked again daily. Case studies without a GitHub link use the descriptions and [curated summaries](assets/data/project-details.json). You can supply an optional `repositoryUrl` on the same project to include a public repository.
 
+If the GitHub API is temporarily unavailable, the Worker checks the public repository page for the same owner, repository, visibility and default branch. It can use a README from that exact commit, then add technical detail when the full check works again. Failed imports are eligible for retry after two hours.
+
 To stop all OpenAI calls, remove both key secrets (`OPENAI_API_KEY` and `OPENAI_MODEL`, if present) from the Worker and deploy. To restore browser-only mode, also clear `data-endpoint` in the portfolio. Clearing the website setting alone leaves scheduled imports running.

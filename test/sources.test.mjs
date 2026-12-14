@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readSources } from '../server/sources.mjs';
+import { readProject, readSources } from '../server/sources.mjs';
 
 const repo = 'Kuvelet/Example-Project';
 const revision = 'a'.repeat(40);
@@ -58,6 +58,70 @@ test('an unchanged revision still checks public visibility, without fetching the
   const { calls, fetcher } = fixture();
   assert.deepEqual(await readSources(repo, { fetcher, previousRevision: revision }), { revision, sources: [] });
   assert.equal(calls.length, 2);
+});
+
+test('a failed individual file does not discard the other verified excerpts', async () => {
+  const mock = fixture({ override: url => url.endsWith('LookupTests.cs') ? new Response(null, { status: 503 }) : null });
+  const data = await readProject(repo, mock);
+  assert.equal(data.revision, revision);
+  assert.deepEqual(data.sources.map(s => s.path), entries.slice(0, 5).filter(p => !p.endsWith('LookupTests.cs')));
+});
+
+function offlineApi({ info, ref, path = 'README.md', status = 429, malformed = false } = {}) {
+  const payload = {
+    codeViewLayoutRoute: { repo: {
+      public: true, private: false, isArchived: false, ownerLogin: 'Kuvelet', name: 'Example-Project',
+      defaultBranch: 'main', ...info
+    } },
+    codeViewRepoRoute: {
+      refInfo: { name: 'main', currentOid: revision, ...ref }, tree: { items: [{ path, contentType: 'file' }] }
+    }
+  };
+  const page = '<script type="application/json" data-target="react-app.embeddedData">' +
+    JSON.stringify({ payload }) + '</script>';
+  return fixture({ override: url => {
+    if (url === base) return new Response(null, { status });
+    if (url === 'https://github.com/' + repo) return new Response(malformed ? '<html></html>' : page);
+    if (url === raw + 'README.md') return new Response('Public overview\npassword = hidden\nExample.');
+  } });
+}
+
+test('a temporary API outage can use a verified public README at a pinned commit', async () => {
+  const mock = offlineApi();
+  const note = await readProject(repo, mock);
+  assert.deepEqual(note, { revision: 'readme:' + revision, sources: [{ path: 'README.md', text: 'Public overview\nExample.' }] });
+  assert.deepEqual(mock.calls.map(c => c.url), [base, 'https://github.com/' + repo, raw + 'README.md']);
+  for (const { options } of mock.calls) {
+    assert.equal(options.redirect, 'manual');
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.headers.Authorization, undefined);
+  }
+  for (const previousRevision of [revision, note.revision]) {
+    const unchanged = offlineApi();
+    assert.deepEqual(await readProject(repo, { ...unchanged, previousRevision }), { revision: previousRevision, sources: [] });
+    assert.equal(unchanged.calls.length, 2);
+  }
+  const recovered = await readProject(repo, { ...fixture(), previousRevision: note.revision });
+  assert.equal(recovered.revision, revision);
+  assert.equal(recovered.sources.length, 5);
+});
+
+test('the README fallback cannot bypass visibility, owner, path or revision checks', async () => {
+  for (const options of [
+    { status: 404 }, { status: 301 }, { info: { private: true } }, { info: { public: false } },
+    { info: { ownerLogin: 'Other' } }, { info: { name: 'Different' } }, { info: { isArchived: true } },
+    { ref: { name: 'another-branch' } }, { ref: { currentOid: 'HEAD' } }, { path: '../README.md' },
+    { path: 'keys.txt' }, { malformed: true }
+  ]) {
+    const mock = offlineApi(options);
+    await assert.rejects(readProject(repo, mock), { message: 'Public repository sources unavailable' });
+    assert.equal(mock.calls.length, options.status ? 1 : 2);
+  }
+  const denied = fixture({ info: { private: true } });
+  await assert.rejects(readProject(repo, denied), { unavailable: true });
+  assert.equal(denied.calls.length, 1);
+  await assert.rejects(readProject('Other/Project', denied), { unavailable: true });
+  assert.equal(denied.calls.length, 1);
 });
 
 test('rejects foreign owners, malformed names, private, moved and archived repositories', async () => {

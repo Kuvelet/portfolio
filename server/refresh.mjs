@@ -1,4 +1,4 @@
-import { readSources } from './sources.mjs';
+import { readProject } from './sources.mjs';
 import { summarizeProject } from './summarize.mjs';
 
 const hour = 3600000;
@@ -17,7 +17,7 @@ export function repository(project) {
 // One repo per tick keeps the initial import and subsequent refreshes bounded.
 // A new repo goes ahead of the regular daily recheck of existing entries.
 export async function refreshOne(env, gallery, store, {
-  now = Date.now(), read = readSources, summarize = summarizeProject
+  now = Date.now(), read = readProject, summarize = summarizeProject
 } = {}) {
   if (!env.OPENAI_API_KEY) return 'disabled';
   if (!Array.isArray(gallery) || !gallery.length) throw new Error('Invalid gallery');
