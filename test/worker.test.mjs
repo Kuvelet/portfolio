@@ -107,7 +107,7 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   assert.match(body.instructions, /answer in the first person/);
   assert.match(body.instructions, /let them choose the topic/);
   assert.match(body.instructions, /start with who he is and how he works/);
-  assert.match(body.instructions, /Leave out project examples and return an empty projects array/);
+  assert.match(body.instructions, /Leave out project examples for introductions/);
   assert.match(body.instructions, /introduce yourself as Can’s AI portfolio assistant/);
   assert.doesNotMatch(body.instructions, /typing live|typing in real time/i);
   assert.match(body.instructions, /Never claim to actually be Can/);
@@ -116,6 +116,37 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   assert.equal(body.text.format.schema.properties.contact, undefined);
   assert.doesNotMatch(body.instructions, /<script|mailto:|fake-for-local-test/);
   assert.equal(body.text.format.strict, true);
+});
+
+test('greetings and introductions use the profile until the visitor asks for a project', async t => {
+  const title = 'Catalog AI Agent';
+  const intro = 'I work on data and automation.';
+  const followUp = 'Show me a project';
+  const example = 'I built a catalog lookup tool.';
+  let body;
+  mockNetwork(t, options => {
+    body = JSON.parse(options.body);
+    const answer = JSON.parse(body.input).question === followUp ? example : intro;
+    const text = JSON.stringify(JSON.parse(body.input).question === 'Hello!' ? { answer } : { answer, projects: [title] });
+    return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
+  });
+  for (const question of ['Hello!', 'Who is Can?', 'Tell me about yourself.']) {
+    const response = await worker.fetch(request({ question }), env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { answer: intro, projects: [] }, question);
+    assert.match(body.instructions, /I bring business understanding/);
+    assert.doesNotMatch(JSON.stringify(body), /Parts Inquiry App|Catalog AI Agent/);
+    assert.deepEqual(body.text.format.schema.required, ['answer']);
+    assert.equal(body.text.format.schema.properties.projects, undefined);
+    assert.equal(JSON.parse(body.input).repositoryNotes, undefined);
+  }
+  const history = [{ question: 'Tell me about yourself.', answer: intro }];
+  const response = await worker.fetch(request({ question: followUp, history }), env);
+  assert.deepEqual(await response.json(), { answer: example, projects: [title] });
+  assert.deepEqual(JSON.parse(body.input).history, history);
+  const gallery = JSON.parse(await readFile(new URL('../projects.json', import.meta.url), 'utf8'));
+  assert.deepEqual(body.text.format.schema.properties.projects.items.enum, gallery.map(p => p.title));
+  assert.match(body.instructions, /Catalog AI Agent/);
 });
 
 test('a new gallery entry is available to the model without edits to any other file', async t => {
