@@ -12,6 +12,14 @@ const knowledge = {
 };
 const ask = (question, previous) => answerLocally(question, knowledge, previous);
 
+test('chat starts with a blank input and no email or suggested question links', () => {
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const chat = page.match(/<section[^>]*id="talk"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(chat);
+  assert.match(chat, /<textarea[^>]*><\/textarea>/);
+  assert.doesNotMatch(chat, /mailto:|email me directly|talk-prompts|suggested questions|data-question/i);
+});
+
 test('greetings, recommendations and direct conversation requests', () => {
   assert.match(ask('Hi Can!').answer, /portfolio guide/);
   assert.match(ask('What can you tell me about Can?').answer, /Can Kuvelet/);
@@ -22,7 +30,7 @@ test('greetings, recommendations and direct conversation requests', () => {
   }
 });
 
-test('suggested questions return relevant project links', () => {
+test('free-form questions return relevant project links', () => {
   const ai = ask('What is the Catalog AI Agent?');
   assert.deepEqual(ai.projects, ['Catalog AI Agent']);
   assert.equal(ai.answer, details['Catalog AI Agent']);

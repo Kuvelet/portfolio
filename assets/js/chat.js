@@ -8,7 +8,6 @@ const log = chat.querySelector('.talk-log');
 const clear = chat.querySelector('.talk-clear');
 const info = chat.querySelector('.talk-info');
 const privacy = chat.querySelector('.talk-privacy');
-const prompts = chat.querySelector('.talk-prompts');
 const initialPrompt = input.placeholder;
 const endpoint = chat.dataset.endpoint;
 if (endpoint) {
@@ -59,7 +58,6 @@ function syncInput() {
 
 function showConversation(open) {
   clear.hidden = log.hidden = !open;
-  prompts.hidden = open;
   input.placeholder = open ? 'Ask a follow-up…' : initialPrompt;
 }
 
@@ -98,7 +96,8 @@ function showAnswer(reply, projects, fallback) {
   }
   if (sources.childElementCount) message.append(sources);
   log.append(message);
-  log.scrollTop = message.offsetTop;
+  // Keep the top edge and speaker visible even when a reply fills the log.
+  log.scrollTop = message.offsetTop - log.firstElementChild.offsetTop;
 }
 
 async function askAI(question, signal) {
@@ -116,16 +115,14 @@ async function askAI(question, signal) {
   return reply;
 }
 
-async function ask(question, suggested = false) {
+async function ask(question) {
   if (!question || pending) return;
   const request = new AbortController();
   pending = request;
   showConversation(true);
   input.value = '';
   syncInput();
-  // Tapping a suggestion should leave room to read the reply on a phone.
-  const focusTarget = suggested && matchMedia('(pointer: coarse)').matches ? log : input;
-  focusTarget.focus({ preventScroll: true });
+  input.focus({ preventScroll: true });
   const waiting = entry(endpoint ? 'Can’s AI' : 'Portfolio', 'Looking through the portfolio…', 'talk-answer talk-waiting');
   log.append(entry('You', question, 'talk-question'), waiting);
   log.scrollTop = log.scrollHeight;
@@ -157,9 +154,12 @@ async function ask(question, suggested = false) {
     if (pending === request) {
       pending = null;
       syncInput();
-      if (document.activeElement === focusTarget && log.getBoundingClientRect().bottom > 0 &&
-          log.getBoundingClientRect().top < window.innerHeight) {
-        form.scrollIntoView({ block: 'nearest' });
+      const bounds = log.getBoundingClientRect();
+      if (document.activeElement === input && bounds.bottom > 0 && bounds.top < window.innerHeight) {
+        // A phone keyboard can leave the top of a long reply above the viewport.
+        const fits = form.getBoundingClientRect().bottom - bounds.top <= window.innerHeight;
+        const target = bounds.top < 0 && fits ? log : form;
+        target.scrollIntoView({ block: 'nearest' });
       }
     }
   }
@@ -175,10 +175,6 @@ input.addEventListener('keydown', event => {
     event.preventDefault();
     form.requestSubmit();
   }
-});
-prompts.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (button) ask(button.textContent.trim(), true);
 });
 clear.addEventListener('click', () => {
   pending?.abort();
