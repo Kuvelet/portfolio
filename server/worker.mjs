@@ -4,6 +4,14 @@ import { DAILY_CHATS, refreshOne } from './refresh.mjs';
 
 const site = new URL('https://kuvelet.github.io/portfolio/');
 
+// The original production secret was saved under OPENAI_MODEL. Accept only a
+// key there, never a model name. New installations use OPENAI_API_KEY.
+function credentials(env) {
+  const legacy = env.OPENAI_MODEL?.trim() || '';
+  const key = env.OPENAI_API_KEY?.trim() || (/^sk-[A-Za-z0-9_-]{20,}$/.test(legacy) ? legacy : '');
+  return { OPENAI_API_KEY: key };
+}
+
 // Only read public files from this site. Visitors cannot choose a URL or supply facts.
 async function readSite(path) {
   const response = await fetch(new URL(path, site), {
@@ -16,15 +24,17 @@ async function readSite(path) {
 
 export default {
   async scheduled(event, env) {
-    if (!env.OPENAI_API_KEY) return;
+    const auth = credentials(env);
+    if (!auth.OPENAI_API_KEY) return;
     const gallery = JSON.parse(await readSite('projects.json'));
-    const status = await refreshOne(env, gallery, await openStore(env.PORTFOLIO_DB));
+    const status = await refreshOne(auth, gallery, await openStore(env.PORTFOLIO_DB));
     // The fixed status contains no source text, questions or credentials.
     console.log('Portfolio refresh', status);
   },
   fetch(request, env) {
+    const auth = credentials(env);
     if (request.method === 'GET' && new URL(request.url).pathname === '/health') {
-      const ready = Boolean(env.OPENAI_API_KEY && env.PORTFOLIO_DB && env.VISITOR_LIMIT && env.TOTAL_LIMIT);
+      const ready = Boolean(auth.OPENAI_API_KEY && env.PORTFOLIO_DB && env.VISITOR_LIMIT && env.TOTAL_LIMIT);
       return Response.json({ configured: ready }, {
         status: ready ? 200 : 503, headers: { 'Cache-Control': 'no-store' }
       });
@@ -37,6 +47,6 @@ export default {
       store = await openStore(env.PORTFOLIO_DB);
       return store.reserve('chat', DAILY_CHATS);
     };
-    return handleChat(request, env, { origin: site.origin, readSite, allow, listNotes: () => store.list() });
+    return handleChat(request, auth, { origin: site.origin, readSite, allow, listNotes: () => store.list() });
   }
 };

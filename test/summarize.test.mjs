@@ -28,7 +28,8 @@ test('uses a single bounded, non-stored Responses request and returns only plain
   assert.equal(options.redirect, 'manual');
   assert.ok(options.signal instanceof AbortSignal);
   const body = JSON.parse(options.body);
-  assert.equal(body.model, env.OPENAI_MODEL);
+  assert.equal(body.model, 'gpt-5.4-mini');
+  assert.ok(!options.body.includes(env.OPENAI_MODEL));
   assert.equal(body.store, false);
   assert.equal(body.text.format.strict, true);
   assert.equal(body.text.format.schema.additionalProperties, false);

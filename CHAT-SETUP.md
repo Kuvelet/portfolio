@@ -22,10 +22,14 @@ The website stays on GitHub Pages. Cloudflare runs the small service that calls 
 
 Use a dedicated [OpenAI project key](https://platform.openai.com/api-keys) with API billing enabled. Keep it out of GitHub, the website source, chat, screenshots and build settings.
 
-1. In **Workers & Pages**, open **kuvelet-portfolio-chat**.
-2. Choose **Settings → Variables and Secrets → Add**.
-3. Choose **Secret** as the type. Set the variable name to **`OPENAI_API_KEY`**. Paste your key only into **Value**.
-4. Select **Deploy**. See the [Cloudflare secret instructions](https://developers.cloudflare.com/workers/configuration/secrets/#via-the-dashboard).
+1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) and select **kuvelet-portfolio-chat**. This opens the Worker's **Overview**. The **Visit** link shows its public address.
+2. Open the Worker's **Settings** tab. Under **Variables and secrets**, choose **Add variable**.
+3. Select **Production**, check **Secret** and enter `OPENAI_API_KEY` in **Key**. Paste the OpenAI key only into **Value**.
+4. Select **Add variable and deploy**. See the [Cloudflare secret instructions](https://developers.cloudflare.com/workers/configuration/secrets/#via-the-dashboard).
+
+The model is set to `gpt-5.4-mini` in [server/model.mjs](server/model.mjs). You don't need to enter a model in Cloudflare.
+
+The original deployment uses an encrypted secret named `OPENAI_MODEL` for its key. The Worker recognizes that name for compatibility. Keep the binding encrypted. If you rotate the key, add the replacement as `OPENAI_API_KEY`, verify that chat works, then remove the older secret. The new name takes priority.
 
 Saving the key allows the scheduled job to start using OpenAI. Only public Kuvelet repositories linked in the gallery are eligible. The Worker allows up to **50 chat requests and 20 automatic summary requests per UTC day**. Failed attempts can count. These are request limits, not dollar limits. Monitor the [API usage dashboard](https://platform.openai.com/usage).
 
@@ -47,4 +51,4 @@ Commit the change to `main`. Once GitHub Pages finishes deploying, open [Talk to
 
 Add a project to [projects.json](projects.json) as usual. Its gallery information becomes available after publication and cache refresh. The Worker checks for new public GitHub links every ten minutes, one repository per run. The initial 16 linked repositories can take about three hours to process. README, selected code, documentation and test changes are checked again daily. Case studies without a GitHub link use the descriptions and [curated summaries](assets/data/project-details.json). You can supply an optional `repositoryUrl` on the same project to include a public repository.
 
-To stop all OpenAI calls, remove the Worker’s `OPENAI_API_KEY` secret and deploy. To restore browser-only mode, also clear `data-endpoint` in the portfolio. Clearing the website setting alone leaves scheduled imports running.
+To stop all OpenAI calls, remove both key secrets (`OPENAI_API_KEY` and `OPENAI_MODEL`, if present) from the Worker and deploy. To restore browser-only mode, also clear `data-endpoint` in the portfolio. Clearing the website setting alone leaves scheduled imports running.

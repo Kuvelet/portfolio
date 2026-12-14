@@ -1,3 +1,5 @@
+import { model } from './model.mjs';
+
 // Repository text is public but untrusted. Never include it in the instruction
 // message or retain raw snippets in the published summary.
 const instructions = `Extract facts for Can Kuvelet's public portfolio from the supplied project and source excerpts.
@@ -58,7 +60,7 @@ export async function summarizeProject(env, project, sources, fetcher = fetch) {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000),
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.OPENAI_API_KEY },
       body: JSON.stringify({
-        model: env.OPENAI_MODEL || 'gpt-5.4-mini', store: false, max_output_tokens: 350,
+        model, store: false, max_output_tokens: 350,
         reasoning: { effort: 'none' }, instructions, input, text: { format }
       })
     });

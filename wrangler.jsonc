@@ -8,7 +8,6 @@
   "d1_databases": [
     { "binding": "PORTFOLIO_DB", "database_name": "kuvelet-portfolio-knowledge" }
   ],
-  "vars": { "OPENAI_MODEL": "gpt-5.4-mini" },
   "ratelimits": [
     { "name": "VISITOR_LIMIT", "namespace_id": "24701", "simple": { "limit": 8, "period": 60 } },
     { "name": "TOTAL_LIMIT", "namespace_id": "24702", "simple": { "limit": 30, "period": 60 } }

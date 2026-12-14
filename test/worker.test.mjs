@@ -48,6 +48,37 @@ function mockNetwork(t, model, site = {}) {
   });
 }
 
+test('only a key under the old secret name enables AI and only the auth header uses it', async t => {
+  const legacy = 'sk-' + 'offline-test-only'.repeat(2);
+  const bindings = { ...env, OPENAI_API_KEY: undefined, OPENAI_MODEL: legacy };
+  const health = config => worker.fetch(new Request('https://chat.example/health'), config);
+  assert.deepEqual(await (await health(bindings)).json(), { configured: true });
+  for (const value of ['gpt-5.4-mini', 'sk-short', '']) {
+    const invalid = { ...bindings, OPENAI_MODEL: value };
+    assert.equal((await health(invalid)).status, 503);
+    assert.equal((await worker.fetch(request(valid), invalid)).status, 503);
+  }
+  const calls = [];
+  mockNetwork(t, options => {
+    calls.push(options);
+    const text = JSON.stringify({ answer: 'I used Python.', projects: [], contact: false });
+    return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
+  });
+  for (const config of [bindings, { ...bindings, OPENAI_API_KEY: env.OPENAI_API_KEY }]) {
+    const response = await worker.fetch(request(valid), config);
+    assert.equal(response.status, 200);
+    assert.ok(!(await response.text()).includes(legacy));
+    const options = calls.at(-1);
+    assert.equal(options.headers.Authorization, 'Bearer ' + (config.OPENAI_API_KEY || legacy));
+    assert.equal(JSON.parse(options.body).model, 'gpt-5.4-mini');
+    assert.ok(!options.body.includes(legacy));
+    assert.ok(!options.body.includes(env.OPENAI_API_KEY));
+  }
+  assert.equal(calls.length, 2);
+  const config = JSON.parse(await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
+  assert.equal(config.vars?.OPENAI_MODEL, undefined);
+});
+
 test('only public site data and bounded turns reach OpenAI, and only known links come back', async t => {
   const title = 'Catalog Update Management System';
   const history = [{ question: 'Can I see a project?', answer: 'Here is one.' }];

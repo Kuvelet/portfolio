@@ -1,4 +1,5 @@
 import { relevantNotes } from './refresh.mjs';
+import { model } from './model.mjs';
 
 // Shared by the public Worker and the loopback preview. Never accept a prompt,
 // knowledge base, model, or message roles from the browser.
@@ -50,7 +51,7 @@ async function respond(env, portfolio, input) {
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.OPENAI_API_KEY },
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify({
-      model: env.OPENAI_MODEL || 'gpt-5.4-mini',
+      model,
       store: false,
       max_output_tokens: 400,
       reasoning: { effort: 'none' },
