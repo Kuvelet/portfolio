@@ -9,12 +9,13 @@ async function renderProjects() {
     return element;
   };
   try {
-    const response = await fetch('projects.json?v=standard-covers-20261208', { cache: 'no-cache' });
+    const response = await fetch('projects.json?v=gallery-order-20261214', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Project collection could not be loaded.');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.length === 0) throw new Error('Project collection is empty.');
     const cards = document.createDocumentFragment();
     projects.forEach((project, index) => {
+      const number = String(index + 1).padStart(2, '0');
       if (!project.title || !project.description || !project.image || !project.url || !Array.isArray(project.tags)) {
         throw new Error('A project is missing required information.');
       }
@@ -27,7 +28,7 @@ async function renderProjects() {
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', `${project.title} — ${url.hostname === "github.com" ? "view project on GitHub" : "explore the project"} (opens in a new tab)`);
+      link.setAttribute('aria-label', `Project ${number}, ${project.title} — ${url.hostname === "github.com" ? "view project on GitHub" : "explore the project"} (opens in a new tab)`);
       const imageWrap = document.createElement('div');
       imageWrap.className = 'project-image-wrap';
       const image = document.createElement('img');
@@ -66,7 +67,10 @@ async function renderProjects() {
       }
       const meta = document.createElement('div');
       meta.className = 'project-meta';
-      meta.append(textElement('span', 'project-category', project.category || 'Project'), textElement('span', 'project-number', String(index + 1).padStart(2, '0')));
+      meta.append(
+        textElement('span', 'project-number', number),
+        textElement('span', 'project-category', project.category || 'Project')
+      );
       const heading = textElement('h3', '', project.title);
       const arrow = textElement('span', 'project-arrow', '↗');
       arrow.setAttribute('aria-hidden', 'true');
