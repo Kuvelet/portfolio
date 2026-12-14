@@ -75,7 +75,7 @@ function entry(label, text, className) {
 }
 
 // Use the site's own destinations. Neither visitor nor model text becomes HTML or a link target.
-function showAnswer(reply, projects, fallback) {
+function showAnswer(waiting, reply, projects, fallback) {
   const message = entry(endpoint && !fallback ? 'Can’s AI' : 'Portfolio', reply.answer, 'talk-answer');
   if (fallback) message.querySelector('p').prepend(element('small', 'AI is unavailable. Here’s what portfolio search found.'));
   const sources = element('div', '', 'talk-sources');
@@ -95,9 +95,20 @@ function showAnswer(reply, projects, fallback) {
     }
   }
   if (sources.childElementCount) message.append(sources);
-  log.append(message);
-  // Keep the top edge and speaker visible even when a reply fills the log.
+  // Leave earlier answers in place if the visitor scrolled up during the request.
+  const following = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
+  waiting.replaceWith(message);
+  if (!following) return;
+
+  // A long answer should open at its first line, with room for a phone keyboard.
   log.scrollTop = message.offsetTop - log.firstElementChild.offsetTop;
+  const bounds = log.getBoundingClientRect();
+  const top = window.visualViewport?.offsetTop ?? 0;
+  const height = window.visualViewport?.height ?? window.innerHeight;
+  if (document.activeElement !== input || bounds.bottom <= top || bounds.top >= top + height) return;
+  const fits = form.getBoundingClientRect().bottom - bounds.top <= height;
+  const target = bounds.top < top && fits ? log : form;
+  target.scrollIntoView({ block: 'nearest' });
 }
 
 async function askAI(question, signal) {
@@ -139,14 +150,12 @@ async function ask(question) {
     }
     if (!result && !data.projects.length) throw new Error('Project list unavailable');
     lastReply = result || answerLocally(question, data, lastReply);
-    waiting.remove();
-    showAnswer(lastReply, data.projects, endpoint && !result);
+    showAnswer(waiting, lastReply, data.projects, endpoint && !result);
     history.push({ question, answer: lastReply.answer.slice(0, 1000) });
     if (history.length > 3) history.shift();
   } catch {
     if (request.signal.aborted) return;
-    waiting.remove();
-    showAnswer({
+    showAnswer(waiting, {
       answer: 'I couldn’t read the portfolio. Please refresh the page and try again.',
       projects: []
     }, []);
@@ -154,13 +163,6 @@ async function ask(question) {
     if (pending === request) {
       pending = null;
       syncInput();
-      const bounds = log.getBoundingClientRect();
-      if (document.activeElement === input && bounds.bottom > 0 && bounds.top < window.innerHeight) {
-        // A phone keyboard can leave the top of a long reply above the viewport.
-        const fits = form.getBoundingClientRect().bottom - bounds.top <= window.innerHeight;
-        const target = bounds.top < 0 && fits ? log : form;
-        target.scrollIntoView({ block: 'nearest' });
-      }
     }
   }
 }
