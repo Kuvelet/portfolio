@@ -33,19 +33,13 @@ The original deployment uses an encrypted secret named `OPENAI_MODEL` for its ke
 
 Saving the key allows the scheduled job to start using OpenAI. Only public Kuvelet repositories linked in the gallery are eligible. The Worker allows up to **50 chat requests and 20 automatic summary requests per UTC day**. Failed attempts can count. These are request limits, not dollar limits. Monitor the [API usage dashboard](https://platform.openai.com/usage).
 
-## 3. Connect the portfolio
+## 3. Verify the connection
 
-Copy the public **workers.dev** address from the Worker overview. It looks like `https://kuvelet-portfolio-chat.YOUR-SUBDOMAIN.workers.dev`. You can share that URL with the person connecting the website. Never share the key.
+The portfolio already points to the production Worker. Open the [health check](https://kuvelet-portfolio-chat.cankuvelet.workers.dev/health). A response of `{"configured":true}` means the required settings are present. It does not test billing or the key. The bare address can return 404.
 
-Open that address with `/health` appended. A response of `{"configured":true}` means the required settings are present. It does not test billing or the key. The bare address can return 404.
+Open [Talk to me](https://kuvelet.github.io/portfolio/#talk) and ask “How did you handle follow-up questions in the Catalog AI Agent?” Check that the answer is in first person and shows the right project. The fallback notice means portfolio search answered instead.
 
-To connect it yourself, edit [index.html](https://github.com/Kuvelet/portfolio/edit/main/index.html) on GitHub. Replace the empty `data-endpoint=""` on the Talk to me section with your Worker address followed by `/chat`. For example, substituting your own subdomain, use
-
-```html
-data-endpoint="https://kuvelet-portfolio-chat.YOUR-SUBDOMAIN.workers.dev/chat"
-```
-
-Commit the change to `main`. Once GitHub Pages finishes deploying, open [Talk to me](https://kuvelet.github.io/portfolio/#talk) and ask “How did you handle follow-up questions in the Catalog AI Agent?” Check that the answer is in first person and shows the right project. The fallback notice means portfolio search answered instead.
+If the Worker address changes, update `data-endpoint` in [index.html](index.html) to the new public address followed by `/chat` and commit to `main`.
 
 ## Keeping it up to date
 
