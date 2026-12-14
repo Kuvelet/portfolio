@@ -23,10 +23,10 @@ test('greetings, recommendations and direct conversation requests', () => {
 });
 
 test('suggested questions return relevant project links', () => {
-  const ai = ask('How does the Catalog AI Agent work?');
+  const ai = ask('What is the Catalog AI Agent?');
   assert.deepEqual(ai.projects, ['Catalog AI Agent']);
   assert.equal(ai.answer, details['Catalog AI Agent']);
-  const automation = ask('What has Can automated?');
+  const automation = ask('What have you automated?');
   assert.match(automation.answer, /catalog/i);
   assert.equal(automation.projects.length, 3);
   const python = ask('Which projects use Python?');

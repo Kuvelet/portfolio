@@ -5,16 +5,22 @@ const form = chat.querySelector('form');
 const input = form.querySelector('textarea');
 const send = form.querySelector('button');
 const log = chat.querySelector('.talk-log');
-const toolbar = chat.querySelector('.talk-toolbar');
+const clear = chat.querySelector('.talk-clear');
+const info = chat.querySelector('.talk-info');
+const privacy = chat.querySelector('.talk-privacy');
 const prompts = chat.querySelector('.talk-prompts');
+const initialPrompt = input.placeholder;
 const endpoint = chat.dataset.endpoint;
 const email = document.querySelector('.social-links a[href^="mailto:"]').href;
 chat.querySelector('.talk-intro a').href = email;
 if (endpoint) {
-  chat.querySelector('.talk-description').textContent = 'My AI assistant answers in my voice. To speak with me,';
-  chat.querySelector('.talk-privacy').hidden = false;
-  input.setAttribute('aria-describedby', 'talk-privacy');
-  toolbar.querySelector('span').textContent = 'Can’s AI assistant';
+  chat.querySelector('.talk-mode').textContent = 'AI assistant';
+  info.hidden = false;
+  input.setAttribute('aria-describedby', privacy.id);
+  info.addEventListener('click', () => {
+    privacy.hidden = !privacy.hidden;
+    info.setAttribute('aria-expanded', String(!privacy.hidden));
+  });
 }
 chat.hidden = false;
 
@@ -54,9 +60,9 @@ function syncInput() {
 }
 
 function showConversation(open) {
-  toolbar.hidden = log.hidden = !open;
+  clear.hidden = log.hidden = !open;
   prompts.hidden = open;
-  input.placeholder = open ? 'Ask a follow-up…' : 'Ask about my projects or skills…';
+  input.placeholder = open ? 'Ask a follow-up…' : initialPrompt;
 }
 
 function element(tag, text, className) {
@@ -66,11 +72,16 @@ function element(tag, text, className) {
   return node;
 }
 
+function entry(label, text, className) {
+  const row = element('div', '', className);
+  row.append(element('span', label, 'talk-speaker'), element('p', text));
+  return row;
+}
+
 // Use the site's own destinations. Neither visitor nor model text becomes HTML or a link target.
 function showAnswer(reply, projects, fallback) {
-  const message = element('div', '', 'talk-answer');
-  if (fallback) message.append(element('small', 'AI is unavailable. Here’s what portfolio search found.'));
-  message.append(element('p', reply.answer));
+  const message = entry(endpoint && !fallback ? 'Can’s AI' : 'Portfolio', reply.answer, 'talk-answer');
+  if (fallback) message.querySelector('p').prepend(element('small', 'AI is unavailable. Here’s what portfolio search found.'));
   const sources = element('div', '', 'talk-sources');
   const addLink = (label, url) => {
     const link = element('a', label + ' ↗');
@@ -110,16 +121,18 @@ async function askAI(question, signal) {
   return reply;
 }
 
-async function ask(question) {
+async function ask(question, suggested = false) {
   if (!question || pending) return;
   const request = new AbortController();
   pending = request;
   showConversation(true);
   input.value = '';
   syncInput();
-  input.focus({ preventScroll: true });
-  const waiting = element('div', 'Looking through the portfolio…', 'talk-answer');
-  log.append(element('div', question, 'talk-question'), waiting);
+  // Tapping a suggestion should leave room to read the reply on a phone.
+  const focusTarget = suggested && matchMedia('(pointer: coarse)').matches ? log : input;
+  focusTarget.focus({ preventScroll: true });
+  const waiting = entry(endpoint ? 'Can’s AI' : 'Portfolio', 'Looking through the portfolio…', 'talk-answer talk-waiting');
+  log.append(entry('You', question, 'talk-question'), waiting);
   log.scrollTop = log.scrollHeight;
   form.scrollIntoView({ block: 'nearest' });
   try {
@@ -149,7 +162,7 @@ async function ask(question) {
     if (pending === request) {
       pending = null;
       syncInput();
-      if (document.activeElement === input && log.getBoundingClientRect().bottom > 0 &&
+      if (document.activeElement === focusTarget && log.getBoundingClientRect().bottom > 0 &&
           log.getBoundingClientRect().top < window.innerHeight) {
         form.scrollIntoView({ block: 'nearest' });
       }
@@ -170,9 +183,9 @@ input.addEventListener('keydown', event => {
 });
 prompts.addEventListener('click', event => {
   const button = event.target.closest('button');
-  if (button) ask(button.dataset.question);
+  if (button) ask(button.textContent.trim(), true);
 });
-chat.querySelector('.talk-clear').addEventListener('click', () => {
+clear.addEventListener('click', () => {
   pending?.abort();
   pending = lastReply = null;
   log.replaceChildren();
