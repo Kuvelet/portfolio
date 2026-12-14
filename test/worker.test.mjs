@@ -61,7 +61,7 @@ test('only a key under the old secret name enables AI and only the auth header u
   const calls = [];
   mockNetwork(t, options => {
     calls.push(options);
-    const text = JSON.stringify({ answer: 'I used Python.', projects: [], contact: false });
+    const text = JSON.stringify({ answer: 'I used Python.', projects: [] });
     return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
   });
   for (const config of [bindings, { ...bindings, OPENAI_API_KEY: env.OPENAI_API_KEY }]) {
@@ -85,7 +85,8 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   let upstream;
   mockNetwork(t, options => {
     upstream = options;
-    const text = JSON.stringify({ answer: 'A Python example.', projects: [title, title, 'Fake'], contact: false });
+    // Ignore the obsolete contact suggestion even if an older model reply includes it.
+    const text = JSON.stringify({ answer: 'A Python example.', projects: [title, title, 'Fake'], contact: true });
     return Response.json({
       status: 'completed', output: [{ type: 'reasoning' }, { type: 'message', content: [{ type: 'output_text', text }] }]
     });
@@ -94,7 +95,7 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   const response = await worker.fetch(request(payload), env);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.deepEqual(await response.json(), { answer: 'A Python example.', projects: [title], contact: false });
+  assert.deepEqual(await response.json(), { answer: 'A Python example.', projects: [title] });
   assert.equal(upstream.headers.Authorization, 'Bearer ' + env.OPENAI_API_KEY);
   const body = JSON.parse(upstream.body);
   assert.equal(body.store, false);
@@ -106,6 +107,9 @@ test('only public site data and bounded turns reach OpenAI, and only known links
   assert.match(body.instructions, /answer in the first person/);
   assert.match(body.instructions, /Can’s AI assistant and he is not typing live/);
   assert.match(body.instructions, /Never claim to actually be Can/);
+  assert.match(body.instructions, /Only if asked how to reach Can/);
+  assert.deepEqual(body.text.format.schema.required, ['answer', 'projects']);
+  assert.equal(body.text.format.schema.properties.contact, undefined);
   assert.doesNotMatch(body.instructions, /<script|mailto:|fake-for-local-test/);
   assert.equal(body.text.format.strict, true);
 });
@@ -121,7 +125,7 @@ test('a new gallery entry is available to the model without edits to any other f
   const calls = [];
   mockNetwork(t, options => {
     calls.push(JSON.parse(options.body));
-    const text = JSON.stringify({ answer: 'A sample answer.', projects: [added.title], contact: false });
+    const text = JSON.stringify({ answer: 'A sample answer.', projects: [added.title] });
     return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
   }, site);
   const ask = async () => (await worker.fetch(request({ question: 'What did you build for shipping?' }), env)).json();
@@ -161,7 +165,7 @@ test('only relevant server notes reach the model and the 51st visitor request is
   const calls = [];
   mockNetwork(t, options => {
     calls.push(JSON.parse(JSON.parse(options.body).input));
-    const text = JSON.stringify({ answer: 'I built a prototype.', projects: [title], contact: false });
+    const text = JSON.stringify({ answer: 'I built a prototype.', projects: [title] });
     return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
   });
   const ask = () => worker.fetch(request({ question: 'What does your Catalog AI Agent do?',

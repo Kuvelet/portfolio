@@ -1,4 +1,4 @@
-import { answerLocally } from './answers.js';
+import { answerLocally } from './answers.js?v=portfolio-3';
 
 const chat = document.querySelector('.talk');
 const form = chat.querySelector('form');
@@ -11,8 +11,6 @@ const privacy = chat.querySelector('.talk-privacy');
 const prompts = chat.querySelector('.talk-prompts');
 const initialPrompt = input.placeholder;
 const endpoint = chat.dataset.endpoint;
-const email = document.querySelector('.social-links a[href^="mailto:"]').href;
-chat.querySelector('.talk-intro a').href = email;
 if (endpoint) {
   chat.querySelector('.talk-mode').textContent = 'AI assistant';
   info.hidden = false;
@@ -86,10 +84,8 @@ function showAnswer(reply, projects, fallback) {
   const addLink = (label, url) => {
     const link = element('a', label + ' ↗');
     link.href = url;
-    if (!url.startsWith('mailto:')) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     sources.append(link);
   };
   for (const title of new Set(reply.projects.slice(0, 3))) {
@@ -100,7 +96,6 @@ function showAnswer(reply, projects, fallback) {
       addLink('Watch walkthrough', project.walkthroughUrl);
     }
   }
-  if (reply.contact) addLink('Email Can', email);
   if (sources.childElementCount) message.append(sources);
   log.append(message);
   log.scrollTop = message.offsetTop;
@@ -155,8 +150,8 @@ async function ask(question, suggested = false) {
     if (request.signal.aborted) return;
     waiting.remove();
     showAnswer({
-      answer: 'I couldn’t read the portfolio. Please refresh the page or email Can directly.',
-      projects: [], contact: true
+      answer: 'I couldn’t read the portfolio. Please refresh the page and try again.',
+      projects: []
     }, []);
   } finally {
     if (pending === request) {

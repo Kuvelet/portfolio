@@ -11,7 +11,6 @@
 }
 .talk a, .talk-tools button { text-underline-offset: 4px; }
 .talk a:hover, .talk-tools button:hover { color: var(--accent); text-decoration: underline; }
-.talk-intro a { color: var(--accent); white-space: nowrap; }
 
 .talk-form {
   display: flex;
@@ -151,7 +150,7 @@
   .talk-prompts button + button::before { display: none; }
 }
 @media (max-width: 560px) {
-  .talk-extra, .talk-send span { display: none; }
+  .talk-send span { display: none; }
   .talk-form { padding: 6px 6px 6px 12px; gap: 6px; margin-top: 18px; }
   .talk .talk-send { padding: 0 14px; }
   .talk-form textarea::placeholder { font-size: 13px; }

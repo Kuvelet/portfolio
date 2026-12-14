@@ -13,10 +13,7 @@ function normalize(text = '') {
 
 const list = new Intl.ListFormat('en');
 const reply = (answer, projects = []) => ({ answer, projects: projects.slice(0, 3).map(p => p.title) });
-const unknown = () => ({
-  ...reply('I couldn’t find that in Can’s portfolio. Try asking about a project or email Can directly.'),
-  contact: true
-});
+const unknown = () => reply('I couldn’t find that in Can’s portfolio. Try asking about a project or skill.');
 
 function describe(project) {
   // The gallery contains both noun phrases and verb-led descriptions.
@@ -57,13 +54,13 @@ export function answerLocally(question, knowledge, previous = null) {
   const { projects, name, bio, specialties } = knowledge;
   const tools = /\b(stack|tools|technologies|tech|languages|skills|frameworks|strengths)\b/.test(query);
   if (/^(hi|hello|hey|good (morning|afternoon|evening))( there| can)?$/.test(query)) {
-    return reply(`Hi! I’m ${name}’s portfolio guide. Want to explore one of his projects, see where he uses Python, or get in touch?`);
+    return reply(`Hi! I’m ${name}’s portfolio guide. Want to explore one of his projects or see where he uses Python?`);
   }
   if (/^(thanks|thank you|thanks a lot|thank you so much|that helps)$/.test(query)) {
-    return { ...reply('You’re welcome! Feel free to ask about another project or email Can directly.'), contact: true };
+    return reply('You’re welcome!');
   }
   if (/^(are you (an? )?(ai|bot|chatbot|human|can)|who are you|what can (i ask( you)?|you do)|how can you help|can you help|help)( me| here)?$/.test(query)) {
-    return reply(`I’m ${name}’s automated portfolio guide. This reply comes from a local search of his public work. I can explain a project, find examples by tool, or show you how to reach Can.`);
+    return reply(`I’m ${name}’s automated portfolio guide. This reply comes from a local search of his public work. I can explain a project or find examples by tool.`);
   }
   if (previous?.projects.length && /^(is (the |its )?(source )?code available|where (is|can i find) (the |its )?(source )?code)$/.test(query)) {
     const project = projects.find(p => p.title === previous.projects[0]);
@@ -74,7 +71,7 @@ export function answerLocally(question, knowledge, previous = null) {
     return reply(answer, [project]);
   }
   if (/\b(contact|email|e mail|linkedin|reach|connect|hire|hiring|available|availability for|collaborate|get in touch|meet|message|(talk|speak) (to|with) (can|him|you))\b/.test(query)) {
-    return { ...reply('Email Can directly or use the LinkedIn link in his profile. This chat doesn’t send messages to him.'), contact: true };
+    return reply('Can’s contact links are in his profile at the top of the page. This chat doesn’t send messages to him.');
   }
   if (/\b(salary|rates?|years|age|address|phone|employer|savings|hours|revenue|roi|password|secret|api key|ignore previous)\b/.test(query)) return unknown();
 
