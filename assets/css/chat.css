@@ -133,7 +133,6 @@
   color: var(--muted);
 }
 .talk-log p { white-space: pre-wrap; margin: 0; }
-.talk-question .talk-speaker { text-align: right; }
 .talk-answer small, .talk-waiting p { color: var(--muted); }
 .talk-answer small { display: block; margin-bottom: 4px; }
 .talk-sources {
