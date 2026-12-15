@@ -1,0 +1,34 @@
+/* Shared by the portfolio and its project pages. */
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #25352f;
+  --muted: #606962;
+  --accent: #315e4c;
+  --accent-hover: #254b3b;
+  --line: #dedfd6;
+  --frame: #cdd2cc;
+  --soft: #f4f5ef;
+  --tag: #eeeee7;
+  --tag-ink: #4f5c53;
+
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151618;
+    --ink: #f0f1f3;
+    --muted: #b1b5bd;
+    --accent: #c7d2df;
+    --accent-hover: #f4f7fb;
+    --line: #35373b;
+    --frame: #41444a;
+    --soft: #1e2024;
+    --tag: #25282d;
+    --tag-ink: #ced2d9;
+  }
+}

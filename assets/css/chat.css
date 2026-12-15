@@ -3,9 +3,29 @@
   --muted: #66686e;
   --line: #e1e2e5;
   --accent: #303135;
+  --accent-hover: #16171a;
+  --thread: var(--paper);
+  --thread-border: #c5c7cb;
+  --bubble: #f2f3f5;
+  --send-disabled: #f1f2f4;
+  --send-disabled-ink: #606268;
   margin-bottom: 30px;
   scroll-margin-top: 24px;
   color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .talk {
+    --ink: #f0f1f3;
+    --muted: #b6bac2;
+    --line: #35373b;
+    --accent: #e0e3e8;
+    --accent-hover: #fff;
+    --thread: #1b1c1f;
+    --thread-border: #4c4f56;
+    --bubble: #2c2e34;
+    --send-disabled: #2a2c31;
+    --send-disabled-ink: #afb3bc;
+  }
 }
 #work { scroll-margin-top: 20px; }
 .talk [hidden], .talk[hidden] { display: none; }
@@ -22,9 +42,9 @@
 
 .talk-thread {
   margin-top: 24px;
-  border: 1px solid #c5c7cb;
+  border: 1px solid var(--thread-border);
   border-radius: 8px;
-  background: var(--paper);
+  background: var(--thread);
 }
 .talk-form {
   display: flex;
@@ -67,8 +87,8 @@
   font-weight: 500;
 }
 .talk-send span { font-size: 18px; line-height: 1; }
-.talk-send:disabled { cursor: default; background: #f1f2f4; color: #606268; }
-.talk-send:enabled:hover { background: #16171a; }
+.talk-send:disabled { cursor: default; background: var(--send-disabled); color: var(--send-disabled-ink); }
+.talk-send:enabled:hover { background: var(--accent-hover); }
 
 .talk-tools {
   display: flex;
@@ -117,7 +137,7 @@
   max-width: min(80%, 72ch);
   margin-left: auto;
   padding: 10px 15px;
-  background: #f2f3f5;
+  background: var(--bubble);
   border-radius: 12px 12px 3px 12px;
 }
 .talk-answer { margin-top: 16px; max-width: min(90%, 80ch); }
