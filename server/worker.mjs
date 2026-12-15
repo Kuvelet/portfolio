@@ -1,6 +1,8 @@
 import { handleChat } from './chat.mjs';
 import { openStore } from './storage.mjs';
 import { DAILY_CHATS, refreshOne } from './refresh.mjs';
+import { recordTurn, purgeExpired } from './transcripts.mjs';
+import { mailboxEnabled, mailboxRequest } from './mailbox.mjs';
 
 const site = new URL('https://kuvelet.github.io/portfolio/');
 
@@ -24,6 +26,10 @@ async function readSite(path) {
 
 export default {
   async scheduled(event, env) {
+    // Expire undelivered mail even if the private mail script stops running.
+    if (env.PORTFOLIO_DB) {
+      await purgeExpired(env.PORTFOLIO_DB).catch(() => console.warn('Mail queue cleanup failed'));
+    }
     const auth = credentials(env);
     if (!auth.OPENAI_API_KEY) return;
     const gallery = JSON.parse(await readSite('projects.json'));
@@ -32,6 +38,7 @@ export default {
     console.log('Portfolio refresh', status);
   },
   fetch(request, env) {
+    if (new URL(request.url).pathname.startsWith('/transcripts/')) return mailboxRequest(request, env);
     const auth = credentials(env);
     if (request.method === 'GET' && new URL(request.url).pathname === '/health') {
       const ready = Boolean(auth.OPENAI_API_KEY && env.PORTFOLIO_DB && env.VISITOR_LIMIT && env.TOTAL_LIMIT);
@@ -47,6 +54,9 @@ export default {
       store = await openStore(env.PORTFOLIO_DB);
       return store.reserve('chat', DAILY_CHATS);
     };
-    return handleChat(request, auth, { origin: site.origin, readSite, allow, listNotes: () => store.list() });
+    return handleChat(request, auth, {
+      origin: site.origin, readSite, allow, listNotes: () => store.list(),
+      onTurn: mailboxEnabled(env) ? turn => recordTurn(env.PORTFOLIO_DB, turn) : undefined
+    });
   }
 };

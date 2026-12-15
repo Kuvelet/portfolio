@@ -54,6 +54,7 @@ let knowledge;
 let refreshAfter = 0;
 let pending;
 let lastReply;
+let conversationId;
 const history = [];
 
 function syncInput() {
@@ -118,9 +119,11 @@ function showAnswer(waiting, reply, projects, fallback) {
 }
 
 async function askAI(question, signal) {
+  // One random reference for this chat only. Never persist it across page loads.
+  conversationId ??= globalThis.crypto?.randomUUID?.();
   const response = await fetch(endpoint, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, history }),
+    body: JSON.stringify({ question, history, conversationId }),
     signal: AbortSignal.any([signal, AbortSignal.timeout(16000)]),
     credentials: 'omit', referrerPolicy: 'no-referrer'
   });
@@ -188,6 +191,7 @@ clear.addEventListener('click', () => {
   pending?.abort();
   pending = lastReply = null;
   log.replaceChildren();
+  conversationId = undefined;
   history.length = 0;
   showConversation(false);
   input.value = '';

@@ -80,7 +80,7 @@ function formatAnswer(text) {
     });
 }
 
-async function respond(env, portfolio, input) {
+async function respond(env, portfolio, input, mailEnabled) {
   const titles = portfolio.projects.map(p => p.title);
   const properties = { answer: { type: 'string' } };
   if (titles.length) properties.projects = { type: 'array', items: { type: 'string', enum: titles } };
@@ -93,7 +93,9 @@ async function respond(env, portfolio, input) {
       store: false,
       max_output_tokens: 400,
       reasoning: { effort: 'none' },
-      instructions: instructions + JSON.stringify(portfolio),
+      instructions: (mailEnabled
+        ? 'If asked who can read the chat, explain that Can receives a copy of submitted questions and replies by email. Do not promise anonymity.\n'
+        : '') + instructions + JSON.stringify(portfolio),
       input: JSON.stringify(titles.length ? input : { question: input.question }),
       text: {
         format: {
@@ -138,15 +140,18 @@ async function readInput(request) {
     bytes.set(value, length);
     length += value.length;
   }
-  const { question, history = [] } = JSON.parse(new TextDecoder().decode(bytes.subarray(0, length)));
+  const { question, history = [], conversationId } = JSON.parse(new TextDecoder().decode(bytes.subarray(0, length)));
   if (!validText(question, 500) || !Array.isArray(history) || history.length > 3 ||
       !history.every(pair => validText(pair?.question, 500) && validText(pair?.answer, 1000))) {
     throw new Error('Invalid question');
   }
-  return { history: history.map(({ question, answer }) => ({ question, answer })), question: question.trim() };
+  const input = { history: history.map(({ question, answer }) => ({ question, answer })), question: question.trim() };
+  return { input, conversationId };
 }
 
-export async function handleChat(request, env, { origin, readSite, allow, listNotes = async () => [] }) {
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export async function handleChat(request, env, { origin, readSite, allow, listNotes = async () => [], onTurn }) {
   if (new URL(request.url).pathname !== '/chat') return new Response(null, { status: 404 });
   if (request.headers.get('Origin') !== origin) return new Response(null, { status: 403 });
   const headers = {
@@ -158,12 +163,23 @@ export async function handleChat(request, env, { origin, readSite, allow, listNo
   if (request.method !== 'POST') return empty(405);
   if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return empty(415);
   if (!env.OPENAI_API_KEY) return empty(503);
-  const input = await readInput(request).catch(() => null);
-  if (!input) return empty(400);
+  const parsed = await readInput(request).catch(() => null);
+  if (!parsed) return empty(400);
+  const { input, conversationId } = parsed;
+  const mailEnabled = Boolean(onTurn && typeof conversationId === 'string' && uuid.test(conversationId));
   try {
     if (!await allow()) return empty(429);
     const data = await portfolioData(readSite, input, listNotes);
-    return Response.json(await respond(env, data, input), { headers });
+    const reply = await respond(env, data, input, mailEnabled);
+    if (mailEnabled) {
+      // Only the current successful turn is authoritative. History comes from the browser.
+      try {
+        await onTurn({ conversationId, question: input.question, answer: reply.answer });
+      } catch {
+        console.warn('Chat mail queue unavailable');
+      }
+    }
+    return Response.json(reply, { headers });
   } catch {
     // Don't forward upstream errors or write visitors' conversations to logs.
     return empty(502);

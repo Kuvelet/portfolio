@@ -48,3 +48,15 @@ Add a project to [projects.json](projects.json) as usual. Its gallery informatio
 If the GitHub API is temporarily unavailable, the Worker checks the public repository page for the same owner, repository, visibility and default branch. It can use a README from that exact commit, then add technical detail when the full check works again. Failed imports are eligible for retry after two hours.
 
 To stop all OpenAI calls, remove both key secrets (`OPENAI_API_KEY` and `OPENAI_MODEL`, if present) from the Worker and deploy. To restore browser-only mode, also clear `data-endpoint` in the portfolio. Clearing the website setting alone leaves scheduled imports running.
+
+## Individual conversation emails
+
+Delivery stays off until the Worker has a valid `TRANSCRIPT_KEY_HASH` secret. To configure it, create a private standalone project in [Google Apps Script](https://script.google.com/home). Copy [PortfolioMail.gs](tools/PortfolioMail.gs) into the editor and check the destination address and Worker URL. Keep the project private. It needs no web app deployment.
+
+1. Run `install` once. Authorize sending email, connecting to the Worker and running on a timer. The script creates one trigger and prints a SHA-256 fingerprint in the execution log. Rerunning it shows the same fingerprint.
+2. In the Worker's production settings, add the fingerprint alone as the secret `TRANSCRIPT_KEY_HASH` and deploy. The actual key stays in the script's user properties.
+3. Run `deliverMail` in Apps Script to verify the connection. The log reports a count. A new conversation becomes eligible after 15 minutes of inactivity. The trigger checks once per minute.
+
+Only completed AI exchanges are queued. Local fallback replies and unsent drafts are excluded. A page reload or **Clear chat** starts a new conversation. Clearing the display does not withdraw submitted turns. Messages may contain personal details visitors choose to type. Delivery removes the queued copy, and an interrupted delivery retries for up to 24 hours after the last turn. Gmail retains delivered emails.
+
+To switch off collection and delivery, remove the Worker secret, deploy and delete the `deliverMail` trigger in Apps Script. The scheduled cleanup continues to remove expired queue entries.
