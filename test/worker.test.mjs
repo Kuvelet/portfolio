@@ -149,6 +149,34 @@ test('greetings and introductions use the profile until the visitor asks for a p
   assert.match(body.instructions, /Catalog AI Agent/);
 });
 
+test('AI replies avoid long dashes while preserving questions, hyphens and project titles', async t => {
+  const title = 'Parts Cross-Reference System';
+  let body;
+  mockNetwork(t, options => {
+    body = JSON.parse(options.body);
+    const text = JSON.stringify(body.text.format.schema.properties.projects
+      ? { answer: 'I tested real-time lookups — 2–4 at a time.', projects: [title] }
+      : { answer: 'Hi—thanks for visiting! — What would you like to know?' });
+    return Response.json({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] });
+  });
+  for (const question of ['Hello!', `How did you test the ${title} — in real time?`]) {
+    const response = await worker.fetch(request({ question }), env);
+    assert.equal(response.status, 200);
+    const { answer, projects } = await response.json();
+    assert.doesNotMatch(answer, /[—–]/);
+    assert.equal(JSON.parse(body.input).question, question);
+    assert.match(body.instructions, /em dashes/i);
+    assert.match(body.instructions, /en dashes/i);
+    if (question === 'Hello!') {
+      assert.equal(answer, 'Hi, thanks for visiting! What would you like to know?');
+      assert.deepEqual(projects, []);
+    } else {
+      assert.equal(answer, 'I tested real-time lookups, 2-4 at a time.');
+      assert.deepEqual(projects, [title]);
+    }
+  }
+});
+
 test('a new gallery entry is available to the model without edits to any other file', async t => {
   const gallery = JSON.parse(await readFile(new URL('../projects.json', import.meta.url), 'utf8'));
   const added = {
