@@ -11,7 +11,7 @@ test('the browser sends only a site name for referrals', () => {
   }
 });
 
-test('visit details include broad categories, a single language, and an approximate place only', () => {
+test('the short summary retains broad categories and a single language ahead of the transcript', () => {
   const cf = { city: 'Montréal', region: 'Québec', country: 'CA', postalCode: 'A1B 2C3',
     latitude: '42.123', longitude: '-73.456', asOrganization: 'Private ISP' };
   const headers = new Headers({

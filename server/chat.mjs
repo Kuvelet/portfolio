@@ -94,7 +94,7 @@ async function respond(env, portfolio, input, mailEnabled) {
       max_output_tokens: 400,
       reasoning: { effort: 'none' },
       instructions: (mailEnabled
-        ? 'If asked about privacy or who can read the chat, explain that Can receives a copy of submitted questions and replies by email, along with timing, message count, projects, and available approximate location, device, browser, OS, language and referring site. You cannot see those visitor details. Do not promise anonymity.\n'
+        ? 'If asked about privacy or who can read the chat, explain that Can receives submitted questions and replies by email with timing, projects, referring site, IP address, estimated IP location and coordinates, network, browser and device details, languages and available connection fingerprints. You cannot see those visitor details. Do not promise anonymity or infer a visitor’s identity.\n'
         : '') + instructions + JSON.stringify(portfolio),
       input: JSON.stringify(titles.length ? input : { question: input.question }),
       text: {

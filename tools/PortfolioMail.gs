@@ -50,12 +50,12 @@ function deliverMail() {
       }
     }
     const ids = [];
-    for (const { id, turns, summary } of batch) {
+    for (const { id, turns, summary, connection } of batch) {
       const receipt = 'sent_' + id;
       if (!receipts[receipt]) {
         if (!MailApp.getRemainingDailyQuota()) break;
         const transcript = turns.map(t => 'Visitor\n' + t.question + '\n\nCan’s AI\n' + t.answer).join('\n\n\n');
-        const text = summary ? summary + '\n\n\n' + transcript : transcript;
+        const text = [summary, transcript, connection].filter(Boolean).join('\n\n\n');
         const subject = 'Portfolio conversation ' + id.slice(0, 8);
         MailApp.sendEmail(inbox, subject, text);
         settings.setProperty(receipt, String(Date.now()));

@@ -47,11 +47,11 @@ async function setup(db) {
   ready.add(db);
 }
 
-export async function recordTurn(db, { conversationId, question, answer, projects, startedAt, visit }, now = Date.now()) {
+export async function recordTurn(db, { conversationId, question, answer, projects, startedAt, visit, connection }, now = Date.now()) {
   await setup(db);
   // Store visit details just once, on the first turn of each queued conversation.
   const turn = { question, answer, projects };
-  const first = JSON.stringify({ ...turn, startedAt, visit });
+  const first = JSON.stringify({ ...turn, startedAt, visit, connection });
   // Close an idle conversation even if the scheduled delivery hasn't run yet.
   // A D1 batch commits both statements together. Closed rows have no browser ID.
   await db.batch([
@@ -83,8 +83,9 @@ export async function claimDue(db, now = Date.now()) {
   return results.map(({ id, turns, lastAt }) => {
     const entries = JSON.parse(turns);
     const summary = mailSummary(entries, lastAt);
+    const connection = entries[0]?.connection;
     const transcript = entries.map(({ question, answer }) => ({ question, answer }));
-    return { id, turns: transcript, ...(summary && { summary }) };
+    return { id, turns: transcript, ...(summary && { summary }), ...(connection && { connection }) };
   });
 }
 

@@ -61,7 +61,11 @@ Only completed AI exchanges are queued. Local fallback replies and unsent drafts
 
 Each email starts with the time in New York, elapsed time from the first question to the last AI answer, and the total number of questions and answers. The 15-minute wait is excluded. Projects come from verified gallery links and titles mentioned in the chat. The summary uses the first exchange for approximate city, region and country, device type, browser, operating system, primary browser language and referring site when available. These are estimates. A missing referral can mean the browser withheld it.
 
-The mail queue excludes raw IP addresses, coordinates, full browser headers, cookies and referral URLs. The site sends only a reduced referring domain, with no path or query. The AI receives the chat text and portfolio information separately from the visit details. The script does not look up visitor identities. Names, employers or contact details that visitors type remain in the transcript.
+Below the transcript, the email includes details that arrived with the first successful chat request. These can include the connecting IP address, network operator and ASN, Cloudflare location estimates (coordinates, postal and region codes, time zone), and connection measurements. The network operator may be an ISP, VPN or mobile carrier. IP estimates can be far from the person’s location. The browser never requests GPS access.
+
+The browser section includes the user agent, language preferences and any device or version hints already sent. The connection section includes HTTP and TLS details, handshake fingerprints and bot information where available. These can be shared by many devices. No browser probes, persistent identifiers or identity lookups are used. Names, employers and contact details visitors type remain in the transcript.
+
+The Worker selects the fields in [connection.mjs](server/connection.mjs) explicitly. The email includes no cookie or authorization headers, client certificates, forwarded IP chains, referral paths, or query strings. The AI receives the chat and portfolio information separately from the visit details. The new fields follow the same queue deletion schedule as the conversation. Gmail retains the IP address and other supplied details with the transcript.
 
 When updating an existing installation, replace the private script source with the current [PortfolioMail.gs](tools/PortfolioMail.gs) and save. The same trigger and key continue to work. Older queued transcripts can still be delivered without summaries.
 

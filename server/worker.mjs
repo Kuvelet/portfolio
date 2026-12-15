@@ -4,6 +4,7 @@ import { DAILY_CHATS, refreshOne } from './refresh.mjs';
 import { recordTurn, purgeExpired } from './transcripts.mjs';
 import { mailboxEnabled, mailboxRequest } from './mailbox.mjs';
 import { visitDetails } from './visit.mjs';
+import { connectionDetails } from './connection.mjs';
 
 const site = new URL('https://kuvelet.github.io/portfolio/');
 
@@ -58,7 +59,7 @@ export default {
     return handleChat(request, auth, {
       origin: site.origin, readSite, allow, listNotes: () => store.list(),
       onTurn: mailboxEnabled(env) ? ({ referralHost, ...turn }) => recordTurn(env.PORTFOLIO_DB, {
-        ...turn, visit: visitDetails(request, referralHost)
+        ...turn, visit: visitDetails(request, referralHost), connection: connectionDetails(request)
       }) : undefined
     });
   }

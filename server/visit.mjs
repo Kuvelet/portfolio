@@ -1,6 +1,6 @@
 import { publicReferrer } from '../assets/js/referral.js';
 
-// Keep broad categories only. User-agent strings and referral hosts are hints,
+// The summary uses broad categories. Browser strings and domains are hints,
 // never proof of who sent a message.
 const browsers = [
   [/\b(?:Edg(?:A|iOS)?|Edge)\//i, 'Edge'],

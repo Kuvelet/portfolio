@@ -101,22 +101,25 @@ test('visit details stay out of AI requests and responses, and only the first vi
   const conversationId = crypto.randomUUID();
   const input = {
     conversationId, question: 'What is Inventory Reconciliation?', referralHost: 'member-123.linkedin.com',
-    summary: 'Forged', projects: ['Forged'], startedAt: 0, visit: { location: 'Forged' }
+    summary: 'Forged', projects: ['Forged'], startedAt: 0, visit: { location: 'Forged' }, connection: 'Forged'
   };
   const headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/102.0.1.2',
-    'Accept-Language': 'fr-CA,fr;q=0.8', 'CF-Connecting-IP': '192.0.2.1'
+    'Accept-Language': 'fr-CA,fr;q=0.8', 'CF-Connecting-IP': '192.0.2.1',
+    Authorization: 'Bearer private-auth', Cookie: 'session=private-cookie', 'X-Forwarded-For': '203.0.113.1'
   };
   const cf = { city: 'Montréal', region: 'Québec', country: 'CA', postalCode: 'A1B 2C3' };
   const response = await chat(input, headers, cf);
   assert.deepEqual(await response.json(), { answer: 'Reply 1', projects: [title] });
   advance(130_000);
-  await chat({ conversationId, question: 'How does it work?', referralHost: 'different.com' });
+  await chat({ conversationId, question: 'How does it work?', referralHost: 'different.com' },
+    { 'CF-Connecting-IP': '192.0.2.2' });
   const queued = (await env.PORTFOLIO_DB.prepare('SELECT turns FROM transcript_queue').all()).results[0].turns;
-  assert.doesNotMatch(queued, /A1B 2C3|192\.0\.2\.1|Mozilla|102\.0\.1\.2|member-123|Forged|different\.com/);
+  assert.doesNotMatch(queued, /private-auth|private-cookie|203\.0\.113\.1|192\.0\.2\.2|member-123|Forged|different\.com/);
   assert.equal(JSON.parse(queued)[1].visit, undefined);
+  assert.equal(JSON.parse(queued)[1].connection, undefined);
   for (const body of calls) {
-    assert.doesNotMatch(body, /Montréal|Québec|fr-CA|linkedin\.com|A1B 2C3|192\.0\.2\.1|member-123|Forged|different\.com/);
+    assert.doesNotMatch(body, /Montréal|Québec|fr-CA|linkedin\.com|A1B 2C3|192\.0\.2\.|member-123|Forged|different\.com|102\.0\.1\.2/);
   }
   advance();
   const [message] = await claim();
@@ -127,6 +130,11 @@ test('visit details stay out of AI requests and responses, and only the first vi
     'Projects  ·  Catalog AI Agent, Inventory Reconciliation'
   ].join('\n'));
   assert.deepEqual(Object.keys(message.turns[0]), ['question', 'answer']);
+  assert.equal(message.connection, [
+    'Network', 'IP address  ·  192.0.2.1', '',
+    'IP location estimate', 'Postal code  ·  A1B 2C3', '',
+    'Browser details', 'User agent  ·  ' + headers['User-Agent'], 'Languages  ·  fr-CA,fr;q=0.8'
+  ].join('\n'));
   advance();
   assert.deepEqual(await claim(), [message]);
 });

@@ -85,3 +85,16 @@ test('a failed send stays unacknowledged and can be retried', () => {
   assert.equal(sent.length, 1);
   assert.deepEqual(acks, [[first.id]]);
 });
+
+test('connection details appear once after the right chat and stay out of subjects, logs and receipts', () => {
+  const connection = 'Network\nIP address  ·  192.0.2.25\n\nBrowser details\nUser agent  ·  Test client';
+  const { context, sent, acks, logs, properties } = fixture([{ ...first, summary: '4 messages', connection }, second]);
+  context.ackStatus = 503;
+  assert.throws(() => context.deliverMail(), /503/);
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0][2], '4 messages\n\n\nVisitor\nHi!\n\nCan’s AI\nHello!\n\n\nVisitor\nTools?\n\nCan’s AI\nSQL.\n\n\n' + connection);
+  assert.doesNotMatch(JSON.stringify([sent[0].slice(0, 2), sent[1], acks, logs, properties]), /192\.0\.2\.25|Test client/);
+  context.ackStatus = 204;
+  context.deliverMail();
+  assert.equal(sent.length, 2);
+});
