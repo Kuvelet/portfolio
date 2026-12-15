@@ -1,4 +1,5 @@
 import { answerLocally } from './answers.js?v=portfolio-4';
+import { referringSite } from './referral.js?v=portfolio-8';
 
 const chat = document.querySelector('.talk');
 const form = chat.querySelector('form');
@@ -123,7 +124,7 @@ async function askAI(question, signal) {
   conversationId ??= globalThis.crypto?.randomUUID?.();
   const response = await fetch(endpoint, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, history, conversationId }),
+    body: JSON.stringify({ question, history, conversationId, referralHost: conversationId && referringSite(document.referrer) }),
     signal: AbortSignal.any([signal, AbortSignal.timeout(16000)]),
     credentials: 'omit', referrerPolicy: 'no-referrer'
   });

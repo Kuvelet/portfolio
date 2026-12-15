@@ -17,9 +17,9 @@ function setup(t) {
     OPENAI_API_KEY: 'test-only', VISITOR_LIMIT: permit, TOTAL_LIMIT: permit, PORTFOLIO_DB: db,
     TRANSCRIPT_KEY_HASH: createHash('sha256').update(secret).digest('hex')
   };
-  let now = Date.now();
+  let now = Date.parse('2026-12-15T04:08:00Z');
   t.mock.method(Date, 'now', () => now);
-  const advance = () => { now += 16 * 60_000; };
+  const advance = (ms = 16 * 60_000) => { now += ms; };
   const calls = [];
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     if (url === 'https://api.openai.com/v1/responses') {
@@ -31,10 +31,14 @@ function setup(t) {
     return new Response(await readFile(new URL('../' + url.pathname.slice('/portfolio/'.length), import.meta.url)));
   });
 
-  const post = (path, body, headers) => worker.fetch(new Request('https://chat.example' + path, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body)
-  }), env);
-  const chat = input => post('/chat', input, { Origin: origin });
+  const post = (path, body, headers, cf) => {
+    const request = new Request('https://chat.example' + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body)
+    });
+    request.cf = cf;
+    return worker.fetch(request, env);
+  };
+  const chat = (input, headers, cf) => post('/chat', input, { Origin: origin, ...headers }, cf);
   const mail = (action, body = {}, key = secret, headers = {}) => post('/transcripts/' + action, body,
     key ? { Authorization: 'Bearer ' + key, ...headers } : headers);
   const claim = async () => {
@@ -64,7 +68,7 @@ test('disabled delivery stores nothing and clients without a conversation ID can
   assert.deepEqual(await claim(), []);
 });
 
-test('authorized delivery receives only the actual exchanges, in order, and removes acknowledged transcripts', async t => {
+test('authorized delivery receives an accurate summary and actual exchanges, then removes the transcript', async t => {
   const { chat, claim, mail, calls, advance, secret, env } = setup(t);
   const conversationId = crypto.randomUUID();
   const questions = ['What is the Catalog AI Agent?', 'How does it work?'];
@@ -83,10 +87,48 @@ test('authorized delivery receives only the actual exchanges, in order, and remo
   assert.equal(messages.length, 1);
   const [{ id }] = messages;
   assert.ok(id && id !== conversationId);
-  assert.deepEqual(messages, [{ id, turns: questions.map((question, i) => ({ question, answer: 'Reply ' + (i + 1) })) }]);
+  assert.deepEqual(messages, [{
+    id, turns: questions.map((question, i) => ({ question, answer: 'Reply ' + (i + 1) })),
+    summary: 'Dec 14, 2026, 11:08 PM EST\n4 messages · under 1 sec\n\nReferrer  ·  Direct or unavailable\nProjects  ·  Catalog AI Agent'
+  }]);
   assert.equal((await mail('ack', { ids: [id] })).status, 204);
   advance();
   assert.deepEqual(await claim(), []);
+});
+
+test('visit details stay out of AI requests and responses, and only the first visit is summarized', async t => {
+  const { env, chat, calls, advance, claim } = setup(t);
+  const conversationId = crypto.randomUUID();
+  const input = {
+    conversationId, question: 'What is Inventory Reconciliation?', referralHost: 'member-123.linkedin.com',
+    summary: 'Forged', projects: ['Forged'], startedAt: 0, visit: { location: 'Forged' }
+  };
+  const headers = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/102.0.1.2',
+    'Accept-Language': 'fr-CA,fr;q=0.8', 'CF-Connecting-IP': '192.0.2.1'
+  };
+  const cf = { city: 'Montréal', region: 'Québec', country: 'CA', postalCode: 'A1B 2C3' };
+  const response = await chat(input, headers, cf);
+  assert.deepEqual(await response.json(), { answer: 'Reply 1', projects: [title] });
+  advance(130_000);
+  await chat({ conversationId, question: 'How does it work?', referralHost: 'different.com' });
+  const queued = (await env.PORTFOLIO_DB.prepare('SELECT turns FROM transcript_queue').all()).results[0].turns;
+  assert.doesNotMatch(queued, /A1B 2C3|192\.0\.2\.1|Mozilla|102\.0\.1\.2|member-123|Forged|different\.com/);
+  assert.equal(JSON.parse(queued)[1].visit, undefined);
+  for (const body of calls) {
+    assert.doesNotMatch(body, /Montréal|Québec|fr-CA|linkedin\.com|A1B 2C3|192\.0\.2\.1|member-123|Forged|different\.com/);
+  }
+  advance();
+  const [message] = await claim();
+  assert.equal(message.summary, [
+    'Dec 14, 2026, 11:08 PM EST', '4 messages · 2 min 10 sec', '',
+    'Approx. location  ·  Montréal, Québec, CA', 'Device  ·  Desktop · Chrome · Windows',
+    'Browser language  ·  French (fr-CA)', 'Referrer  ·  linkedin.com',
+    'Projects  ·  Catalog AI Agent, Inventory Reconciliation'
+  ].join('\n'));
+  assert.deepEqual(Object.keys(message.turns[0]), ['question', 'answer']);
+  advance();
+  assert.deepEqual(await claim(), [message]);
 });
 
 test('unauthenticated requests and browser origins cannot read or acknowledge queued messages', async t => {

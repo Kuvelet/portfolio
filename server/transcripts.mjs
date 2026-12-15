@@ -3,6 +3,41 @@ const idle = 15 * minute;
 const lifetime = 24 * 60 * minute;
 const ready = new WeakSet();
 
+function elapsed(ms) {
+  const seconds = Math.max(0, Math.round(ms / 1000));
+  if (!seconds) return 'under 1 sec';
+  const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  return parts.map((value, i) => value && value + [' hr', ' min', ' sec'][i]).filter(Boolean).join(' ');
+}
+
+function languageName(code) {
+  try {
+    const name = new Intl.DisplayNames('en', { type: 'language', fallback: 'none' }).of(code.split('-')[0]);
+    if (name) return name + ' (' + code + ')';
+  } catch {
+    // Some browser tags have no localized name.
+  }
+  return code;
+}
+
+function mailSummary(entries, lastAt) {
+  const { startedAt, visit = {} } = entries[0];
+  if (!Number.isFinite(startedAt)) return undefined; // Queued before summaries were enabled.
+  const date = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', year: 'numeric', month: 'short', day: 'numeric',
+    hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+  }).format(startedAt);
+  const device = [visit.device, visit.browser, visit.os].filter(Boolean).join(' · ');
+  const projects = [...new Set(entries.flatMap(entry => entry.projects || []))];
+  const lines = [date, entries.length * 2 + ' messages · ' + elapsed(lastAt - startedAt), ''];
+  if (visit.location) lines.push('Approx. location  ·  ' + visit.location);
+  if (device) lines.push('Device  ·  ' + device);
+  if (visit.language) lines.push('Browser language  ·  ' + languageName(visit.language));
+  lines.push('Referrer  ·  ' + (visit.referrer || 'Direct or unavailable'));
+  if (projects.length) lines.push('Projects  ·  ' + projects.join(', '));
+  return lines.join('\n');
+}
+
 async function setup(db) {
   if (ready.has(db)) return;
   await db.prepare(`CREATE TABLE IF NOT EXISTS transcript_queue (
@@ -12,9 +47,11 @@ async function setup(db) {
   ready.add(db);
 }
 
-export async function recordTurn(db, { conversationId, question, answer }, now = Date.now()) {
+export async function recordTurn(db, { conversationId, question, answer, projects, startedAt, visit }, now = Date.now()) {
   await setup(db);
-  const turn = JSON.stringify({ question, answer });
+  // Store visit details just once, on the first turn of each queued conversation.
+  const turn = { question, answer, projects };
+  const first = JSON.stringify({ ...turn, startedAt, visit });
   // Close an idle conversation even if the scheduled delivery hasn't run yet.
   // A D1 batch commits both statements together. Closed rows have no browser ID.
   await db.batch([
@@ -25,7 +62,7 @@ export async function recordTurn(db, { conversationId, question, answer }, now =
       ON CONFLICT(conversation) DO UPDATE SET
         turns = json_insert(turns, '$[#]', json(?)),
         lastAt = max(lastAt, excluded.lastAt), dueAt = max(dueAt, excluded.dueAt)`)
-      .bind(crypto.randomUUID(), conversationId, turn, now, now + idle, turn)
+      .bind(crypto.randomUUID(), conversationId, first, now, now + idle, JSON.stringify(turn))
   ]);
 }
 
@@ -42,8 +79,13 @@ export async function claimDue(db, now = Date.now()) {
   const { results } = await db.prepare(`UPDATE transcript_queue SET
       conversation = NULL, dueAt = ? + ? * min(60, 5 << min(attempts, 4)), attempts = attempts + 1
     WHERE id IN (SELECT id FROM transcript_queue WHERE dueAt <= ? ORDER BY dueAt LIMIT 5)
-    RETURNING id, turns`).bind(now, minute, now).all();
-  return results.map(({ id, turns }) => ({ id, turns: JSON.parse(turns) }));
+    RETURNING id, turns, lastAt`).bind(now, minute, now).all();
+  return results.map(({ id, turns, lastAt }) => {
+    const entries = JSON.parse(turns);
+    const summary = mailSummary(entries, lastAt);
+    const transcript = entries.map(({ question, answer }) => ({ question, answer }));
+    return { id, turns: transcript, ...(summary && { summary }) };
+  });
 }
 
 export async function acknowledge(db, ids) {

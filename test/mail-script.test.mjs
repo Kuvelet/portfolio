@@ -64,6 +64,16 @@ test('one plain email per conversation, with no duplicate deliveries after a los
   assert.deepEqual(Object.keys(properties), ['mailKey']);
 });
 
+test('the private mailer adds the summary above the original transcript and keeps it out of logs', () => {
+  const summary = '4 messages · 2 min\n\nApprox. location  ·  Montréal, Québec, CA';
+  const { context, sent, acks, logs, properties } = fixture([{ ...first, summary }]);
+  context.deliverMail();
+  assert.deepEqual(sent, [['cankuvelet@gmail.com', 'Portfolio conversation 12345678',
+    summary + '\n\n\nVisitor\nHi!\n\nCan’s AI\nHello!\n\n\nVisitor\nTools?\n\nCan’s AI\nSQL.']]);
+  assert.deepEqual(acks, [[first.id]]);
+  assert.doesNotMatch(JSON.stringify({ logs, properties }), /Montréal|Tools/);
+});
+
 test('a failed send stays unacknowledged and can be retried', () => {
   const { context, sent, acks } = fixture([first]);
   const send = context.MailApp.sendEmail;

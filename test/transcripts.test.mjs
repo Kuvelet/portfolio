@@ -17,7 +17,7 @@ function fixture(t) {
   return { db, conversationId, save, ids };
 }
 
-test('one ordered transcript per chat after 15 quiet minutes, without visitor metadata or supplied history', async t => {
+test('old exchanges without visit details remain deliverable and exclude unrecognized input', async t => {
   const { db, conversationId, save, ids } = fixture(t);
   await save({ ...first, visitor: 'private', history: [next] }, 0);
   await save(next, minute);

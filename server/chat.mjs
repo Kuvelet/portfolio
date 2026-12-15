@@ -94,7 +94,7 @@ async function respond(env, portfolio, input, mailEnabled) {
       max_output_tokens: 400,
       reasoning: { effort: 'none' },
       instructions: (mailEnabled
-        ? 'If asked who can read the chat, explain that Can receives a copy of submitted questions and replies by email. Do not promise anonymity.\n'
+        ? 'If asked about privacy or who can read the chat, explain that Can receives a copy of submitted questions and replies by email, along with timing, message count, projects, and available approximate location, device, browser, OS, language and referring site. You cannot see those visitor details. Do not promise anonymity.\n'
         : '') + instructions + JSON.stringify(portfolio),
       input: JSON.stringify(titles.length ? input : { question: input.question }),
       text: {
@@ -140,13 +140,14 @@ async function readInput(request) {
     bytes.set(value, length);
     length += value.length;
   }
-  const { question, history = [], conversationId } = JSON.parse(new TextDecoder().decode(bytes.subarray(0, length)));
+  const { question, history = [], conversationId, referralHost } = JSON.parse(new TextDecoder().decode(bytes.subarray(0, length)));
   if (!validText(question, 500) || !Array.isArray(history) || history.length > 3 ||
       !history.every(pair => validText(pair?.question, 500) && validText(pair?.answer, 1000))) {
     throw new Error('Invalid question');
   }
   const input = { history: history.map(({ question, answer }) => ({ question, answer })), question: question.trim() };
-  return { input, conversationId };
+  // Keep email-only fields separate from the input sent to the model.
+  return { input, conversationId, referralHost };
 }
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -165,8 +166,9 @@ export async function handleChat(request, env, { origin, readSite, allow, listNo
   if (!env.OPENAI_API_KEY) return empty(503);
   const parsed = await readInput(request).catch(() => null);
   if (!parsed) return empty(400);
-  const { input, conversationId } = parsed;
+  const { input, conversationId, referralHost } = parsed;
   const mailEnabled = Boolean(onTurn && typeof conversationId === 'string' && uuid.test(conversationId));
+  const startedAt = Date.now();
   try {
     if (!await allow()) return empty(429);
     const data = await portfolioData(readSite, input, listNotes);
@@ -174,7 +176,10 @@ export async function handleChat(request, env, { origin, readSite, allow, listNo
     if (mailEnabled) {
       // Only the current successful turn is authoritative. History comes from the browser.
       try {
-        await onTurn({ conversationId, question: input.question, answer: reply.answer });
+        const text = (input.question + '\n' + reply.answer).toLowerCase();
+        const mentioned = data.projects.map(p => p.title).filter(title => text.includes(title.toLowerCase()));
+        const projects = [...new Set([...reply.projects, ...mentioned])];
+        await onTurn({ conversationId, question: input.question, answer: reply.answer, projects, startedAt, referralHost });
       } catch {
         console.warn('Chat mail queue unavailable');
       }

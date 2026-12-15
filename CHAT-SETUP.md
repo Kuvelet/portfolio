@@ -59,4 +59,10 @@ Delivery stays off until the Worker has a valid `TRANSCRIPT_KEY_HASH` secret. To
 
 Only completed AI exchanges are queued. Local fallback replies and unsent drafts are excluded. A page reload or **Clear chat** starts a new conversation. Clearing the display does not withdraw submitted turns. Messages may contain personal details visitors choose to type. Delivery removes the queued copy, and an interrupted delivery retries for up to 24 hours after the last turn. Gmail retains delivered emails.
 
+Each email starts with the time in New York, elapsed time from the first question to the last AI answer, and the total number of questions and answers. The 15-minute wait is excluded. Projects come from verified gallery links and titles mentioned in the chat. The summary uses the first exchange for approximate city, region and country, device type, browser, operating system, primary browser language and referring site when available. These are estimates. A missing referral can mean the browser withheld it.
+
+The mail queue excludes raw IP addresses, coordinates, full browser headers, cookies and referral URLs. The site sends only a reduced referring domain, with no path or query. The AI receives the chat text and portfolio information separately from the visit details. The script does not look up visitor identities. Names, employers or contact details that visitors type remain in the transcript.
+
+When updating an existing installation, replace the private script source with the current [PortfolioMail.gs](tools/PortfolioMail.gs) and save. The same trigger and key continue to work. Older queued transcripts can still be delivered without summaries.
+
 To switch off collection and delivery, remove the Worker secret, deploy and delete the `deliverMail` trigger in Apps Script. The scheduled cleanup continues to remove expired queue entries.
